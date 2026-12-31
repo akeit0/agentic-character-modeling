@@ -122,7 +122,7 @@ async function show(id){
 }
 function load(){
  const id=location.hash.slice(1);
- show(keys.includes(id)?id:keys[0]).catch(e=>{$('status').textContent='Unable to load this portrait. Check the local server.';console.error(e)});
+ show(keys.includes(id)?id:keys[0]).catch(e=>{$('status').textContent='Unable to load this portrait. Check your connection and reload the page.';console.error(e)});
 }
 keys.forEach((key,i)=>{
  const b=document.createElement('button');

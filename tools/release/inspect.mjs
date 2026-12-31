@@ -9,7 +9,7 @@ try {
  const page=await browser.newPage({viewport:{width:1160,height:890},deviceScaleFactor:1});
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))});
- await page.goto(pathToFileURL(file).href);
+ await page.goto(/^https?:/.test(file) ? file : pathToFileURL(file).href);
  await page.waitForSelector('body[data-ready="baker"]');
  await page.screenshot({path:dest+'/viewer.png'});
  await page.addStyleTag({content:'#stage{width:560px;height:560px;min-height:0;border-radius:0}aside{position:absolute;right:0;top:150px}'});

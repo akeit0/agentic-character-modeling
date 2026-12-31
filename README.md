@@ -2,7 +2,11 @@
 
 **This is an experimental project made with Astra 6.3.** I am sharing five rigged portraits and the tools I used to build heads from character drawings so others can study, reuse and improve them. Inspect the face, follow each lock of hair and remove the accessories without changing the pose.
 
-![Shion, Fujisuzu, Baker, Opal and Botan](docs/collection.png)
+**[Open the interactive 3D viewer](https://akeit0.github.io/agentic-3d-character/)** in a WebGL 2 browser. No installation or file download required.
+
+[![Shion, Fujisuzu, Baker, Opal and Botan](docs/collection.png)](https://akeit0.github.io/agentic-3d-character/)
+
+[Shion](https://akeit0.github.io/agentic-3d-character/#shion) · [Fujisuzu](https://akeit0.github.io/agentic-3d-character/#fujisuzu) · [Baker](https://akeit0.github.io/agentic-3d-character/#baker) · [Opal](https://akeit0.github.io/agentic-3d-character/#opal) · [Botan](https://akeit0.github.io/agentic-3d-character/#botan)
 
 **[Models and artwork · CC0](LICENSES/CC0-1.0.txt)** &nbsp; **[Code · MIT-0](LICENSE)** &nbsp; [Sources and reuse](REUSE.md) &nbsp; [Authoring guide](docs/authoring.md)
 
@@ -30,6 +34,10 @@ The models cover the head, neck and upper chest to different depths. Baker ends 
 
 **[Toon shading and face SDF](docs/lighting.md)** are enabled by default. Rotate the light or switch to the standard GLB materials. The custom shaders run in the viewer and are included as source.
 
+[Launch the viewer](https://akeit0.github.io/agentic-3d-character/) and select a portrait. Drag to rotate, scroll to zoom or right-drag to pan. Switch layers independently, try a blink or vowel, and use wireframe to see the geometry. Only the selected portrait loads.
+
+### Run locally
+
 Install Node.js 22.12+ and run these commands from the repository root.
 
 ```sh
@@ -37,7 +45,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Select a portrait, drag to rotate, scroll to zoom or right-drag to pan. Switch layers independently, try a blink or vowel, and use wireframe to see the geometry. Only the selected portrait loads.
+Open the local URL printed by Vite. To build a static copy, run `npm run build` and serve the resulting `dist/` directory over HTTP.
 
 For a single offline HTML file with all five models embedded, run `node tools/release/preview.mjs . Portraits.html` after installing the dependencies. Open the resulting file directly in a WebGL 2 browser.
 
