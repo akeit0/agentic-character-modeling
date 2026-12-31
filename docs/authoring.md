@@ -1,6 +1,6 @@
 # Build a portrait from a drawing
 
-The portrait library works without the generation pipeline. The two complete calibration examples here are [Baker](../examples/baker) and [Opal](../models/opal). Shion, Fujisuzu and Botan are finished, editable portraits from earlier studies. Their earlier production environments are not required or included.
+The portrait library works without the generation pipeline. The calibration examples are [Baker](../examples/baker), [Opal](../models/opal) and [Shizuku](../models/shizuku/README.md). Shion, Fujisuzu and Botan are finished, editable portraits from earlier studies. Their earlier production environments are not required or included.
 
 ## Set up
 
@@ -25,6 +25,10 @@ Use a new output directory for every build. Put private drawings in `.local/`. T
 
 Use [Baker's registered views](../examples/baker/views.json) for the sheet schema or [Opal's design](../models/opal/design.json) for a detailed front with supporting angles. For a single drawing, `python -m character survey .local/front.png --out out/survey` produces a starting plan. Replace all character-specific coordinates, measurements and hashes.
 
+## Fit an articulated base
+
+[Shizuku](../models/shizuku/README.md) uses the high-density base with its original eye rims, oral lining and jaw. The optional `rigFit` section in the view registration selects this path. Check both the base file and its index map before moving a boundary. Fit the skull independently of the eyes. Compare [lash roots and outer tips](eye-art.md) in motion. Keep pressure, pose timing and secondary motion under separate controls.
+
 ## Trace visible hair
 
 ```sh
@@ -41,6 +45,7 @@ Open `out/trace/hair-map/index.html`. Follow both edges from each tip to the par
 
 | Path | Input | Best for |
 | --- | --- | --- |
+| `bob` | [Measured guide sections](../models/shizuku/bob.json) | Independent short locks with pinned roots, cheek clearance and delayed tips |
 | `mapped` | [Paired base](../examples/baker/sheet-groom-rebuilt.json) and [lock banks](../examples/baker/mapped-locks.json) | A precise front silhouette, returning tips and low ties |
 | `mass` | [Flow guide](../models/opal/flow-study.json) | Establish the volume at the crown, temples and back |
 | `locks` | [Branches](../models/opal/branches.json) and [parent sections](../models/opal/sections.json) | Shared roots that open into separate tips |

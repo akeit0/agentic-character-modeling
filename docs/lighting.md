@@ -2,9 +2,9 @@
 
 The [viewer](../viewer.js) starts in **Toon shading** with **Face SDF** enabled. Move **Light direction** to compare left and right. Turn off Face SDF to keep the toon materials with a normal-based face shadow. Turn off Toon shading to see the standard GLB materials. The original UV sets and normals remain in the file.
 
-![Five faces under different light and shading settings](lighting.png)
+![Six faces under different light and shading settings](lighting.png)
 
-Left to right: SDF at −75°, SDF at +75°, normal-based toon at +75°, and standard materials at +75°. Rows: Shion, Fujisuzu, Baker, Opal and Botan.
+Left to right: SDF at −75°, SDF at +75°, normal-based toon at +75°, and standard materials at +75°. Rows: Shion, Fujisuzu, Baker, Opal, Botan and Shizuku.
 
 ## From curves to light
 
