@@ -13,7 +13,7 @@ try {
  await page.waitForSelector('body[data-ready="baker"]');
  await page.screenshot({path:dest+'/viewer.png'});
  await page.addStyleTag({content:'#stage{width:560px;height:560px;min-height:0;border-radius:0}aside{position:absolute;right:0;top:150px}'});
- const ids=['shion','fujisuzu','baker','opal','botan'];
+ const ids=['shion','fujisuzu','baker','opal','botan','shizuku'];
  for(const id of ids){
    await page.locator('[data-id='+id+']').click();
    await page.waitForSelector('body[data-ready="'+id+'"]');
@@ -45,9 +45,9 @@ try {
  }
  const board=await browser.newPage();
  const tile=(id,mode)=>'<img style="width:100%;display:block" src="data:image/png;base64,'+readFileSync(dest+'/'+id+'-'+mode+'.png').toString('base64')+'">';
- for(const [title,modes,width] of [['collection',['front'],1650],['checks',['front','quarter','side','back','other','blink','base'],1260],['lighting',['west','east','normals','standard'],880]]){
-  const cols=modes.length===1?5:modes.length;
-  await board.setViewportSize({width,height:width/cols*(modes.length===1?1:5)});
+ for(const [title,modes,width] of [['collection',['front'],1980],['checks',['front','quarter','side','back','other','blink','base'],1260],['lighting',['west','east','normals','standard'],880]]){
+  const cols=modes.length===1?ids.length:modes.length;
+  await board.setViewportSize({width,height:width/cols*(modes.length===1?1:ids.length)});
   await board.setContent('<body style="margin:0;display:grid;grid-template-columns:repeat('+cols+',1fr)">'+ids.map(id=>modes.map(mode=>tile(id,mode)).join('')).join('')+'</body>');
   await board.screenshot({path:dest+'/'+title+'.png'});
  }

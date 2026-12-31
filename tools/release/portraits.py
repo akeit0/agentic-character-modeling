@@ -350,7 +350,7 @@ def verify(src, path):
 def make(key, source, dest, split=True):
     profile = PROFILES[key]
     src = Asset(source)
-    layers = [*LAYERS, *[g for g in ("headphones",) if g in profile]]
+    layers = [g for g in (*LAYERS, "headphones") if g in profile]
     groups = {name: g for g in layers for name in profile[g].split()}
     meshes = src.doc["meshes"]
     if set(groups) != {m["name"] for m in meshes} or len(groups) != sum(
@@ -370,7 +370,7 @@ def make(key, source, dest, split=True):
         stats[part] = subset(src, groups, geometry_map, part, dest / (part + ".glb"))
     data = {"id": key, "sourceSHA256": src.sha, "meshes": report, "files": stats}
     (dest / "report.json").write_text(
-        json.dumps(data, indent=2) + "\n", encoding="utf8"
+        json.dumps(data, indent=2) + "\n", encoding="utf8", newline="\n"
     )
     print(key, stats["portrait"], flush=True)
 

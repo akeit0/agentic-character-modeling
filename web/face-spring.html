@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Face Spring</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      font:
+        14px/1.5 'Yu Gothic UI',
+        'Meiryo',
+        sans-serif;
+      color: #302c4c;
+      --violet: #6951cc;
+      --line: #e6e4f1;
+    }
+    body {
+      margin: 0;
+      background: #fefeff;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    .load {
+      cursor: pointer;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    button:hover,
+    .load:hover {
+      border-color: #a699e6;
+      color: var(--violet);
+    }
+    button.active,
+    button[aria-pressed='true'] {
+      color: white;
+      background: var(--violet);
+      border-color: var(--violet);
+    }
+    header,
+    nav,
+    .tools,
+    .actions,
+    .toolbar,
+    .readout,
+    summary,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      height: 66px;
+      padding: 0 25px;
+      border-bottom: 1px solid var(--line);
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font: bold 21px system-ui;
+      letter-spacing: -0.7px;
+    }
+    .brand small {
+      font: 600 11px system-ui;
+      letter-spacing: 1px;
+      color: #716393;
+      border-left: 1px solid #d4d0e6;
+      padding-left: 13px;
+      white-space: nowrap;
+    }
+    #characterName {
+      font-size: 16px;
+      color: #6951cc;
+    }
+    header button,
+    .load {
+      font-size: 12px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 345px;
+      height: calc(100dvh - 66px);
+    }
+    section {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      isolation: isolate;
+      background: radial-gradient(ellipse at 44% 34%, #fffafc 3%, #eceaff 56%, #e1e4fb);
+    }
+    section:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: radial-gradient(#afaad466 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(90deg, black, transparent 38%, transparent 68%, black);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .tools,
+    .actions,
+    .toolbar,
+    .readout {
+      position: absolute;
+      left: 22px;
+      top: 19px;
+      font-size: 12px;
+    }
+    .tools,
+    .actions {
+      background: #ffffffdc;
+      border-radius: 14px;
+      padding: 5px;
+      gap: 3px;
+      box-shadow: 0 4px 20px #3e2c7010;
+    }
+    .tools button,
+    .actions button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+    }
+    .tools button.active,
+    .actions button.active {
+      color: #5b40c5;
+      background: #eae5ff;
+    }
+    #cheekTools[hidden] {
+      display: none;
+    }
+    #cheekTools {
+      top: 72px;
+      font-size: 12px;
+    }
+    #cheekTools span {
+      padding: 0 7px;
+      color: #674eac;
+      font-size: 11px;
+    }
+    #cheekTools:not([hidden]) ~ #reference {
+      top: 125px;
+    }
+    @media (max-width: 1020px) {
+      #cheekTools {
+        top: 57px;
+      }
+      #cheekTools:not([hidden]) ~ .readout {
+        top: 114px;
+      }
+    }
+    .actions {
+      top: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 25px;
+      white-space: nowrap;
+      padding: 7px;
+    }
+    .actions button {
+      font-size: 14px;
+      padding: 9px 17px;
+    }
+    .actions button:first-child {
+      background: #6951cc;
+      color: white;
+    }
+    .toolbar {
+      right: 23px;
+      left: auto;
+    }
+    .toolbar button:not(.active) {
+      background: #ffffffd9;
+    }
+    .readout {
+      top: auto;
+      bottom: 25px;
+      color: #655689;
+      display: grid;
+      gap: 1px;
+      font:
+        600 11px/1.55 Consolas,
+        monospace;
+    }
+    aside {
+      overflow: auto;
+      border-left: 1px solid var(--line);
+      padding: 20px 22px;
+      scrollbar-width: thin;
+    }
+    h2,
+    summary {
+      margin: 0 0 14px;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+      justify-content: space-between;
+    }
+    h2 {
+      display: flex;
+      justify-content: space-between;
+    }
+    h2 span {
+      font-size: 11px;
+      color: #80789b;
+      font-weight: 500;
+    }
+    #presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    #presets button {
+      padding: 6px 2px;
+      font-size: 12px;
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      line-height: 1.6;
+    }
+    #presets svg {
+      width: 48px;
+      height: 26px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    #presets button.active {
+      background: #efebff;
+      color: #6549d1;
+    }
+    .row {
+      font-size: 12px;
+      display: grid;
+      grid-template-columns: 81px 1fr 36px;
+      height: 34px;
+    }
+    output {
+      text-align: right;
+      font: 12px Consolas;
+      color: #655c86;
+    }
+    input[type='range'] {
+      width: 100%;
+      margin: 0;
+      accent-color: #7862d4;
+      height: 16px;
+      cursor: pointer;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 16px 0;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      margin-bottom: 8px;
+    }
+    summary:after {
+      content: '＋';
+      color: #71609d;
+    }
+    details[open] summary:after {
+      content: '−';
+    }
+    details {
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      margin-top: 14px;
+    }
+    label {
+      cursor: pointer;
+    }
+    input[type='checkbox'] {
+      accent-color: var(--violet);
+      vertical-align: -2px;
+    }
+    p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #6a6482;
+      margin: 8px 0;
+    }
+    .auto {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .cheekHeading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .cheekHeading h2 {
+      margin: 0 auto 0 0;
+    }
+    .cheekHeading label {
+      color: #65558f;
+    }
+    #inflate {
+      padding: 5px 12px;
+      background: #f2efff;
+      color: #694ccc;
+      border-color: #e4dcff;
+      border-radius: 16px;
+    }
+    #inflate:active {
+      background: #ded5ff;
+    }
+    #reference {
+      display: none;
+      position: absolute;
+      left: 20px;
+      top: 80px;
+      width: min(32%, 300px);
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px #53407716;
+      pointer-events: none;
+    }
+    #reference img {
+      display: block;
+      width: 377%;
+    }
+    #status {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translateX(-50%);
+      font-size: 12px;
+      background: white;
+      border-radius: 12px;
+      padding: 6px 12px;
+    }
+    #status:empty {
+      display: none;
+    }
+    @media (max-width: 1020px) {
+      .readout {
+        top: 75px;
+        bottom: auto;
+      }
+      .actions button {
+        padding: 8px 11px;
+      }
+      .toolbar,
+      .tools {
+        gap: 2px;
+        right: 12px;
+        left: auto;
+      }
+      .tools {
+        left: 12px;
+        right: auto;
+      }
+      .tools button {
+        padding: 8px;
+      }
+      .toolbar button {
+        padding: 8px;
+      }
+    }
+    @media (max-width: 780px) {
+      header {
+        height: 54px;
+        padding: 0 12px;
+      }
+      .brand small span,
+      .load {
+        display: none;
+      }
+      .brand {
+        font-size: 17px;
+        gap: 6px;
+      }
+      .brand small {
+        padding-left: 7px;
+      }
+      .brand svg {
+        width: 29px;
+      }
+      nav button {
+        padding: 6px;
+      }
+      main {
+        display: block;
+        height: auto;
+      }
+      section {
+        height: 58dvh;
+        min-height: 358px;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      aside {
+        overflow: visible;
+        border: none;
+        padding: 17px;
+      }
+      .actions {
+        bottom: 10px;
+      }
+      .actions button {
+        font-size: 12px;
+      }
+      .tools,
+      .toolbar {
+        top: 8px;
+        font-size: 11px;
+      }
+      .toolbar button {
+        padding: 7px;
+      }
+      .readout {
+        display: none;
+      }
+      #status {
+        top: 52px;
+      }
+      #presets {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      #presets button {
+        font-size: 11px;
+      }
+      .row {
+        height: 40px;
+      }
+      #importLabel {
+        display: block;
+      }
+    }
+    @media (max-width: 379px) {
+      header {
+        padding: 0 7px;
+      }
+      .brand svg {
+        display: none;
+      }
+      nav {
+        gap: 4px;
+      }
+      nav .load {
+        padding: 6px;
+      }
+    }
+    @media (max-width: 355px) {
+      .tools button,
+      .toolbar button {
+        padding: 7px 4px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 38 38">
+        <rect width="38" height="38" rx="12" fill="#725bda" />
+        <path
+          d="M5 20h5c4 0 3-12 6-12s2 22 6 22 2-11 6-11h5"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <circle cx="28" cy="9" r="2.5" fill="#ffccee" /></svg
+      >Face Spring<small><b id="characterName"></b><span id="characterReading"></span></small>
+    </div>
+    <nav>
+      <button id="reset">初期化</button
+      ><label class="load" id="importLabel"
+        >読込<input id="load" hidden type="file" accept=".json" /></label
+      ><button id="save">設定を保存</button>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <canvas aria-label="頭部のプレビュー"></canvas>
+      <div class="tools" id="modes">
+        <button class="active" data-mode="turn">顔を動かす</button
+        ><button data-mode="look">視線</button><button data-mode="poke">頬を引く</button>
+      </div>
+      <div class="tools" id="cheekTools" hidden>
+        <button id="pull" class="active" aria-pressed="true">上下左右</button>
+        <button id="depth" aria-pressed="false">奥行き</button>
+        <span id="gesture">頬をつまんで離す</span>
+      </div>
+      <div class="toolbar">
+        <button id="hair" hidden aria-pressed="true" title="髪の表示切替（H キーで毛束を色分け）">
+          髪
+        </button>
+        <button id="ref">原画</button><button id="front">正面</button
+        ><button id="close">目元</button>
+      </div>
+      <div class="readout"><span id="fps"></span><span id="cpu"></span></div>
+      <div class="actions">
+        <button id="blink">まばたき</button><button id="shake">首を振る</button
+        ><button id="spring" class="active">揺れ ON</button><button id="pause">一時停止</button>
+      </div>
+      <div id="reference">
+        <div style="overflow: hidden; aspect-ratio: 470/425">
+          <img alt="原画の正面" id="sheet" />
+        </div>
+      </div>
+      <div id="status">読み込み中…</div>
+    </section>
+    <aside>
+      <h2>表情 <span>EXPRESSION</span></h2>
+      <div id="presets"></div>
+      <div id="level"></div>
+      <div class="auto">
+        <label><input type="checkbox" id="auto" checked /> 自動まばたき</label
+        ><label><input type="checkbox" id="idle" /> ゆっくり動く</label>
+      </div>
+      <hr />
+      <div class="cheekHeading">
+        <h2>頬</h2>
+        <label><input type="checkbox" id="stickers" checked /> キラキラステッカー</label>
+        <button id="inflate" title="空気を入れてから元の膨らみに戻す">ぷくっ</button>
+      </div>
+      <div id="cheekControls"></div>
+      <hr />
+      <h2>揺れの調整 <span>SPRING</span></h2>
+      <div id="sliders"></div>
+      <details open>
+        <summary>瞳のレイヤー</summary>
+        <div id="layers"></div>
+      </details>
+      <details>
+        <summary>顔の向き・開閉・発音</summary>
+        <div id="manual"></div>
+        <label
+          >発音
+          <select id="speech">
+            <option value="">表情に従う</option>
+            <option value="aa">あ</option>
+            <option value="ih">い</option>
+            <option value="ou">う</option>
+            <option value="ee">え</option>
+            <option value="oh">お</option>
+          </select></label
+        >
+      </details>
+      <details>
+        <summary>操作と計算負荷</summary>
+        <p>
+          「首を振る」か顔のドラッグで髪が揺れます。「髪の揺れ」で振れ幅を調整できます。0
+          にしても頬が膨らむと毛先が外へ動きます。揺れの速さと減衰は顔と髪で共通です。
+        </p>
+        <p>
+          遷移速度は表情とまばたきの再生倍率です。揺れをオフにしても表情は滑らかに変わります。まぶたの揺れは、開閉の進み方を保ったまま上下のまぶたを一緒に動かします。
+        </p>
+        <p>
+          「空気の量」で両頬の膨らみを保てます。「むー」は表情の強さに合わせて膨らみ、表情を戻すと設定量に戻ります。「ぷくっ」は一度だけ膨らみます。膨らませたまま片頬を引くこともできます。
+        </p>
+        <p>
+          ドラッグで選択した部位を操作。右ドラッグでカメラを回転、ホイールで拡大、スペースで停止します。「頬を引く」の「奥行き」では、上へ引くとふくらみ、下へ引くと奥に押せます。揺れをオンにすると離したときに弾みます。
+        </p>
+        <p id="timing"></p>
+        <p>
+          CPU はバネと表情・骨の更新を担当。WebGL 2 で頂点の変形と瞳の合成を行います。CPU
+          表示は更新処理の平均時間で、描画の送信と GPU 時間を含みません。
+        </p>
+      </details>
+    </aside>
+  </main>
+  <!-- bundle -->
+</html>

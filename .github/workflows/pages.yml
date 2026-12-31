@@ -9,6 +9,10 @@ on:
       - studio/**
       - lighting.json
       - portraits/*/portrait.glb
+      - portraits/*/spring/**
+      - models/shizuku/**
+      - web/**
+      - tools/release/spring.mjs
       - package*.json
       - tools/release/site.mjs
       - .github/workflows/pages.yml

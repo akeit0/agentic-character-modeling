@@ -48,5 +48,9 @@
       "Drape": 1900,
       "Torso": 3900
     }
+  },
+  "shizuku": {
+    "hair": "Bob",
+    "base": "Skin Kohl Lashes IrisL IrisR OverhangL OverhangR Sclera Brows Contact Oral Teeth Tongue Ears"
   }
 }

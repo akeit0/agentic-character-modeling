@@ -5,7 +5,7 @@ import { toon } from './studio/toon.js';
 import lighting from './lighting.json';
 
 const $ = id => document.getElementById(id);
-const keys = ['baker','opal','shion','fujisuzu','botan'];
+const keys = ['baker','opal','shion','fujisuzu','botan','shizuku'];
 const titles = keys.map(k => k[0].toUpperCase()+k.slice(1));
 const stage = $('stage');
 const scene = new T.Scene();
@@ -95,13 +95,15 @@ async function show(id){
  current=root;scene.add(root);
  let triangles=0;
  const bounds=new T.Box3();
- $('headphones').parentElement.style.display='none';
+ root.updateMatrixWorld(true);
+ for(const id of ['headphones','accessories'])$(id).parentElement.style.display='none';
  root.traverse(m=>{
    if(!m.isMesh)return;
    m.name=m.name.replace(/^(Base|Hair|Accessories|Headphones)_/,'');
    triangles+=m.geometry.index.count/3;
-   bounds.union(new T.Box3().setFromBufferAttribute(m.geometry.attributes.position));
-   if(m.userData.layer==='headphones')$('headphones').parentElement.style.display='';
+   // Rigid locks use the head joint's local frame. Fit the assembled world bounds.
+   bounds.union(new T.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrixWorld));
+   if(['headphones','accessories'].includes(m.userData.layer))$(m.userData.layer).parentElement.style.display='';
    m.frustumCulled=false;
  });
  // The studio code uses a down-positive measurement system. The packaged
@@ -112,6 +114,7 @@ async function show(id){
  });
  const dims=bounds.getSize(new T.Vector3());
  bounds.getCenter(center);frame=Math.max(dims.x,dims.y)*1.085;
+ $('spring').hidden = id !== 'shizuku' || Boolean(window.embedded) || import.meta.env.DEV;
  $('title').textContent=name;
  $('info').textContent=triangles.toLocaleString('en-US')+' triangles  ·  '+(bytes.byteLength/1e6).toFixed(2)+' MB';
  $('download').href=url;$('download').download=id+'.glb';
