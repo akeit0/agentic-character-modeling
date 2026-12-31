@@ -1,6 +1,6 @@
 # Shizuku · 雫（しずく）
 
-[Face Spring](https://akeit0.github.io/agentic-3d-character/FaceSpring.html) · [Collection viewer](https://akeit0.github.io/agentic-3d-character/#shizuku) · [Download GLB](https://akeit0.github.io/agentic-3d-character/portraits/shizuku/portrait.glb) · [日本語の制作記録](notes.ja.md)
+[Face Spring](https://akeit0.github.io/agentic-character-modeling/FaceSpring.html) · [Collection viewer](https://akeit0.github.io/agentic-character-modeling/#shizuku) · [Download GLB](https://akeit0.github.io/agentic-character-modeling/portraits/shizuku/portrait.glb) · [日本語の制作記録](notes.ja.md)
 
 ![Shizuku in Face Spring](front.png)
 

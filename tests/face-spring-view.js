@@ -18,7 +18,7 @@ try {
   });
   page.on('pageerror', (m) => errors.push(m.message));
   await page.goto(pathToFileURL(join(dir, 'FaceSpring.html')).href);
-  assert.equal(await page.title(), 'Face Spring ・ 雫（しずく）');
+  assert.equal(await page.title(), 'Face Spring ・ 雫（しずく） · Agentic Character Modeling');
   assert.equal(await page.textContent('#characterName'), '雫');
   await page.waitForFunction(
     () => document.getElementById('timing').textContent.includes('FPS'),

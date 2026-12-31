@@ -19,7 +19,11 @@ def extract(source, folder):
     for name in sorted(set(groups.values())):
         if not name.isidentifier():
             raise ValueError("Invalid layer")
-        stats = subset(asset, groups, {}, name, folder / (name + ".glb"))
+        # Preserve the release's generator label for byte-identical layer downloads.
+        stats = subset(
+            asset, groups, {}, name, folder / (name + ".glb"),
+            generator=asset.doc["asset"]["generator"],
+        )
         if stats != report["files"][name]:
             raise ValueError("Layer mismatch: " + name)
         print(source.name, name, stats["triangles"])

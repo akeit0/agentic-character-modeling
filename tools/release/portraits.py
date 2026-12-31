@@ -211,13 +211,13 @@ def geometry(src, m, profile):
     )
 
 
-def subset(src, groups, geometry, layer, path):
+def subset(src, groups, geometry, layer, path, *, generator="Agentic Character Modeling"):
     """Trace only live dependencies. Keep the same bind matrices on every layer."""
     d = src.doc
     out = {
         "asset": {
             "version": "2.0",
-            "generator": "Agentic 3D Character",
+            "generator": generator,
             "copyright": "CC0-1.0",
         },
         "scene": 0,

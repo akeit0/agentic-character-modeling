@@ -1,24 +1,24 @@
-# Agentic 3D Character
+# Agentic Character Modeling
 
-**This is an experimental project made with Astra 6.3.** I am sharing six rigged portraits and the tools I used to build heads from character drawings so others can study, reuse and improve them. Inspect the face, follow each lock of hair and remove the accessories without changing the pose.
+**This is an experimental project made with Astra 6.3.** I am sharing six rigged 3D portraits and the tools I used to build heads from character drawings so others can study, reuse and improve them. Inspect the face, follow each lock of hair and remove the accessories without changing the pose.
 
-**[Open the interactive 3D viewer](https://akeit0.github.io/agentic-3d-character/)** in a WebGL 2 browser. No installation or file download required.
+**[Open the interactive 3D viewer](https://akeit0.github.io/agentic-character-modeling/)** in a WebGL 2 browser. No installation or file download required.
 
-[![Shion, Fujisuzu, Baker, Opal, Botan and Shizuku](docs/collection.png)](https://akeit0.github.io/agentic-3d-character/)
+[![Shion, Fujisuzu, Baker, Opal, Botan and Shizuku](docs/collection.png)](https://akeit0.github.io/agentic-character-modeling/)
 
-[Shion](https://akeit0.github.io/agentic-3d-character/#shion) · [Fujisuzu](https://akeit0.github.io/agentic-3d-character/#fujisuzu) · [Baker](https://akeit0.github.io/agentic-3d-character/#baker) · [Opal](https://akeit0.github.io/agentic-3d-character/#opal) · [Botan](https://akeit0.github.io/agentic-3d-character/#botan) · [Shizuku](https://akeit0.github.io/agentic-3d-character/#shizuku)
+[Shion](https://akeit0.github.io/agentic-character-modeling/#shion) · [Fujisuzu](https://akeit0.github.io/agentic-character-modeling/#fujisuzu) · [Baker](https://akeit0.github.io/agentic-character-modeling/#baker) · [Opal](https://akeit0.github.io/agentic-character-modeling/#opal) · [Botan](https://akeit0.github.io/agentic-character-modeling/#botan) · [Shizuku](https://akeit0.github.io/agentic-character-modeling/#shizuku)
 
-**[Open Face Spring with Shizuku](https://akeit0.github.io/agentic-3d-character/FaceSpring.html)** to try nine expressions, drag the cheeks, control the iris layers and compare the motion of 41 hair locks. [Build and review Shizuku](models/shizuku/README.md) · [日本語の制作記録](models/shizuku/notes.ja.md)
+**[Open Face Spring with Shizuku](https://akeit0.github.io/agentic-character-modeling/FaceSpring.html)** to try nine expressions, drag the cheeks, control the iris layers and compare the motion of 41 hair locks. [Build and review Shizuku](models/shizuku/README.md) · [日本語の制作記録](models/shizuku/notes.ja.md)
 
 **[Models and artwork · CC0](LICENSES/CC0-1.0.txt)** &nbsp; **[Code · MIT-0](LICENSE)** &nbsp; [Sources and reuse](REUSE.md) &nbsp; [Authoring guide](docs/authoring.md)
 
 ## Downloads
 
-[Shizuku GLB](https://akeit0.github.io/agentic-3d-character/portraits/shizuku/portrait.glb) · [Face Spring standalone HTML](https://akeit0.github.io/agentic-3d-character/FaceSpring.html)
+[Shizuku GLB](https://akeit0.github.io/agentic-character-modeling/portraits/shizuku/portrait.glb) · [Face Spring standalone HTML](https://akeit0.github.io/agentic-character-modeling/FaceSpring.html)
 
 The original **v0.1.0** downloads cover the first five portraits. Build the viewer below for all six.
 
-[Offline viewer](https://github.com/akeit0/agentic-3d-character/releases/download/v0.1.0/Portraits.html) · [Five assembled portraits](https://github.com/akeit0/agentic-3d-character/releases/download/v0.1.0/portraits.zip) · [Separate layers](https://github.com/akeit0/agentic-3d-character/releases/download/v0.1.0/layers.zip)
+[Offline viewer](https://github.com/akeit0/agentic-character-modeling/releases/download/v0.1.0/Portraits.html) · [Five assembled portraits](https://github.com/akeit0/agentic-character-modeling/releases/download/v0.1.0/portraits.zip) · [Separate layers](https://github.com/akeit0/agentic-character-modeling/releases/download/v0.1.0/layers.zip)
 
 Save the HTML file and open it in a WebGL 2 browser to explore all five portraits offline. The ZIP archives contain GLB files for use in 3D software.
 
@@ -41,7 +41,7 @@ The models cover the head, neck and upper chest to different depths. Baker and S
 
 **[Toon shading and face SDF](docs/lighting.md)** are enabled by default. Rotate the light or switch to the standard GLB materials. The custom shaders run in the viewer and are included as source.
 
-[Launch the viewer](https://akeit0.github.io/agentic-3d-character/) and select a portrait. Drag to rotate, scroll to zoom or right-drag to pan. Switch layers independently, try a blink or vowel, and use wireframe to see the geometry. Only the selected portrait loads.
+[Launch the viewer](https://akeit0.github.io/agentic-character-modeling/) and select a portrait. Drag to rotate, scroll to zoom or right-drag to pan. Switch layers independently, try a blink or vowel, and use wireframe to see the geometry. Only the selected portrait loads.
 
 ### Run locally
 

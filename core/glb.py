@@ -61,7 +61,7 @@ def container(license_id):
     doc = {
         "asset": {
             "version": "2.0",
-            "generator": "agentic-3d-character",
+            "generator": "agentic-character-modeling",
         },
         "buffers": [{}],
         "scene": 0,

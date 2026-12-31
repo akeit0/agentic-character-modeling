@@ -2,7 +2,7 @@
 
 - **Software and original documentation** — [MIT No Attribution (MIT-0)](LICENSE). This includes the generator, review tools, viewer source, tests and the earlier engine code by akeit0 and contributors.
 - **Models and artwork** — [CC0 1.0 Universal](LICENSES/CC0-1.0.txt) for the rights held by the project authors in the six portraits, their separate layers, textures, designs, reference drawings, measurement data, templates and project-generated preview images. You can use, change, combine, redistribute and sell these assets. No credit is required. Credit to akeit0 is welcome.
-- **Dependencies** — Installed libraries retain their own terms. The offline viewer embeds the Three.js MIT notice. The hosted viewer includes the same [Three.js notice](https://akeit0.github.io/agentic-3d-character/three-license.txt). The software license does not replace third-party notices. The repository does not redistribute dependency folders, external avatars, training footage or proprietary editors.
+- **Dependencies** — Installed libraries retain their own terms. The offline viewer embeds the Three.js MIT notice. The hosted viewer includes the same [Three.js notice](https://akeit0.github.io/agentic-character-modeling/three-license.txt). The software license does not replace third-party notices. The repository does not redistribute dependency folders, external avatars, training footage or proprietary editors.
 
 CC0 applies to these files, not to other people's work supplied to the tools later. Neither license grants trademark rights or implies endorsement. Review the full terms before redistribution.
 

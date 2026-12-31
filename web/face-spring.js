@@ -10,7 +10,7 @@ const canvas = document.querySelector('canvas');
 const setup = JSON.parse($('setup').textContent);
 const { displayName, reading, romanized } = setup.character;
 const fullName = `${displayName}（${reading}）`;
-document.title = `Face Spring ・ ${fullName}`;
+document.title = `Face Spring ・ ${fullName} · Agentic Character Modeling`;
 $('characterName').textContent = displayName;
 $('characterReading').textContent = `　${reading}`;
 canvas.setAttribute('aria-label', `${fullName}のプレビュー`);
