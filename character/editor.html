@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contours and measurements</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.65 "Yu Gothic UI",sans-serif;margin:0;color:#25394c;background:#edf1f4}
+main{display:grid;grid-template-columns:minmax(330px,1fr) 345px;height:100dvh}
+aside{background:white;padding:22px 21px;overflow:auto}h1{font-size:19px;margin:0}h3{font-size:13px;color:#445568;margin:16px 0 5px}
+section{display:grid;place-items:center;overflow:auto;background:#d7dfe6}
+canvas{height:min(100dvh,calc(150vw - 518px));min-height:495px;touch-action:none;cursor:crosshair;box-shadow:0 1px 13px #3344551f}
+button,select,input{font:inherit;background:white;color:inherit;border:1px solid #bdcbd7;border-radius:6px;padding:6px 10px}
+button{cursor:pointer;margin:5px 3px 4px 0}button:hover{background:#e9eff6}button.primary{background:#155565;color:white}
+small{color:#52657a;display:block}p{margin:9px 0}code{font:13px/1.55 monospace}select,textarea{width:100%}
+textarea{height:28vh;min-height:140px;white-space:pre;font:12px/1.4 monospace;border:1px solid #c6cfd8;border-radius:6px;padding:6px}
+output{display:block;padding:8px;background:#f4f5fa;font:13px monospace;margin:6px 0}
+#err{color:#ae3656;overflow-wrap:anywhere}
+@media(max-width:720px){main{display:block}canvas{width:100%;height:auto;min-height:0}}
+</style>
+<main><section><canvas width="640" height="960"></canvas></section>
+<aside><h1>Trace contours on the model sheet</h1>
+<small>Pupil height is 280. The centre is 0. Only recorded views are shown.</small>
+<h3>Edit region</h3><select id="mode"></select>
+<output id="position">x 0 y 0</output>
+<p>The top row shows screen left and the bottom shows screen right. Drag points to edit positions and iris size. In contour mode, click empty space to add a point or right-click to remove one.</p>
+<small>Front width and depth share hair section heights. Edit the columns below. Curves show targets. Check the actual surface in the draft outline.png.</small>
+<button id="undo">Undo</button><button id="reset">Restore</button>
+<h3>Design data</h3>
+<textarea id="data" spellcheck="false"></textarea>
+<button id="apply">Apply</button><button id="save" class="primary">Download design.json</button>
+<div id="err" role="alert"></div>
+<small>Pass the saved file to --design with the same drawing. This page contains part of the source image.</small>
+</aside></main>
+<script>
+"use strict";
+const [original,urls,calibration]=__DATA__,get=id=>document.getElementById(id),mode=get("mode"),text=get("data");
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d"),images=urls.map(url=>{const i=new Image();i.onload=draw;i.src=url;return i});
+const options={jaw:["Jaw · front",0,1],shoulder:["Shoulders · front",0,1],arm:["Outer arm · front",0],torso:["Torso · front",0],nose:["Nose to chin · profile",1],chest:["Chest · profile",1],width:["Hair half-width · front",0,0,1],front:["Front hair edge · profile",1,0,2],rear:["Rear hair edge · profile",1,0,3]};
+for(const [k,[label,i]] of Object.entries(options))if(i<urls.length)mode.add(new Option(label,k));
+const eyeModes={lid:["Opening","#00817a"],ink:["Upper lashes","#6842b7"],lowerInk:["Lower lashes","#b76026"],iris:["Iris","#bf315e"],brow:["Brows","#19549f"]};
+for(const [k,[title]] of Object.entries(eyeModes))if(original.eyes?.left?.[k]) mode.add(new Option("Both eyes · "+title,k));
+if(original.pins)mode.add(new Option("Accessory landmarks · front","pins"));
+const detail=()=>mode.value in eyeModes||mode.value==="pins";
+let controls=[];
+function detailDraw(){
+ controls=[];ctx.clearRect(0,0,640,960);
+ function handle(x,y,move,color){
+   controls.push({x,y,move});
+   ctx.beginPath();ctx.arc(x,y,5.5,0,Math.PI*2);ctx.fillStyle="white";ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()
+ }
+ const {origin:[ox,oy],scale:s}=calibration;
+ if(mode.value==="pins"){
+  ctx.drawImage(images[0],0,0);
+  Object.entries(plan.pins).forEach(([k,p],i)=>{
+   for(const r of p.samples)if(!r[0]){
+    const x=(r[2]-ox)/s+320,y=(r[3]-oy)/s+80;
+    handle(x,y,(a,b)=>{r[2]=Math.round(ox+(a-320)*s);r[3]=Math.round(oy+(b-80)*s)},"#037769");
+    ctx.fillStyle="#083652";ctx.font="bold 11px sans-serif";ctx.fillText(i+1,x+6,y-3)
+   }
+  });return
+ }
+ const src=plan.eyes.space==="source",factor=src?s:1,round=x=>Math.round(x*10)/10;
+ for(const [j,sign] of [-1,1].entries()){
+  const e=plan.eyes[j?"right":"left"],y0=480*j;
+  const X=u=>320+4*(src?(u-ox)/s:sign*u)-sign*280;
+  const Y=v=>y0+4*((src?(v-oy)/s:v)-202);
+  const back=(x,y)=>[round(src?ox+s*((x-320)/4+sign*70):70+sign*(x-320)/4),round((src?oy:0)+factor*(202+(y-y0)/4))];
+  ctx.drawImage(images[0],240+sign*70,282,160,120,0,y0,640,480);
+  ctx.lineWidth=1.8;ctx.strokeStyle="#fff";ctx.strokeRect(0,y0,640,480);
+  for(const [key,[title,color]] of Object.entries(eyeModes)){
+   if(!e[key])continue;
+   const active=key===mode.value;
+   ctx.globalAlpha=active?1:.38;ctx.strokeStyle=color;ctx.lineWidth=active?2.2:1.6;
+   if(key==="iris"){
+    const r=e.iris,[x,y,a,b]=r;
+    ctx.beginPath();ctx.ellipse(X(x),Y(y),a*4/factor,b*4/factor,0,0,2*Math.PI);ctx.stroke();
+    if(active){
+     handle(X(x),Y(y),(u,v)=>{[r[0],r[1]]=back(u,v)},color);
+     handle(X(x)+4*a/factor,Y(y),u=>r[2]=Math.max(1,round((u-X(x))*factor/4)),color);
+     handle(X(x),Y(y)+4*b/factor,(_,v)=>r[3]=Math.max(1,round((v-Y(y))*factor/4)),color)
+    }
+   }else{
+    const data=e[key];
+    for(let col=1;col<data[0].length;col++){
+     ctx.beginPath();for(const r of data)ctx.lineTo(X(r[0]),Y(r[col]));ctx.stroke();
+     if(active)data.forEach((r,i)=>handle(X(r[0]),Y(r[col]),(u,v)=>{
+       const [x,y]=back(u,v),dir=src?sign:1;
+       if((i===0||dir*(x-data[i-1][0])>0)&&(i===data.length-1||dir*(data[i+1][0]-x)>0))r[0]=x;
+       if(r.length===2)r[1]=y;
+       else if(i===0||i===data.length-1)r[1]=r[2]=y;
+       else r[col]=col===1?Math.min(y,r[2]-.1):Math.max(y,r[1]+.1)
+     },color))
+    }
+   }
+   ctx.globalAlpha=1
+  }
+  ctx.fillStyle="#21344a";ctx.font="bold 14px sans-serif";ctx.fillText((j?"Screen right":"Screen left")+"  /  "+eyeModes[mode.value][0],14,26+y0)
+ }
+}
+let plan=structuredClone(original),historyStack=[],drag=null;
+const rows=k=>options[k][3]?plan.hair?.sections:plan.proportions?.[k];
+const pack=()=>JSON.stringify(plan,null,2).replace(/\[\s+(-?\d[.\d]*(?:,\s+-?\d[.\d]*)+)\s+\]/g,(_,a)=>'['+a.replace(/,\s+/g,', ')+']');
+function saveState(){historyStack.push(structuredClone(plan));if(historyStack.length>60)historyStack.shift()}
+function refresh(){text.value=pack();get('err').textContent='';draw()}
+function point(k,r){
+ const [,i,rev,idx]=options[k];return [320+(rev?r[0]:r[idx||1])*(i&&k!="rear"?-1:1),80+(rev?r[1]:r[0])]}
+function draw(){
+ if(detail()){if(images[0].naturalWidth)detailDraw();return}
+ const key=mode.value,view=options[key][1];
+ if(!images[view]?.naturalWidth)return;
+ ctx.drawImage(images[view],0,0);ctx.font="11px monospace";ctx.fillStyle="#4b5d72";ctx.lineWidth=1;
+ for(let i=0;i<960;i+=50){ctx.strokeStyle="#223e661f";ctx.beginPath();ctx.moveTo(i+20,0);ctx.lineTo(i+20,960);ctx.moveTo(0,i+30);ctx.lineTo(640,i+30);ctx.stroke();ctx.fillText(i-50,3,i+27);ctx.fillText(i-300,i+22,18)}
+ for(const [k,[,i,,idx]] of Object.entries(options)){
+  if(i!==view||!rows(k))continue;
+  const points=rows(k).map(r=>point(k,r)),active=k===key;
+  ctx.globalAlpha=active?1:.54;ctx.strokeStyle=idx?"#b51c5d":["nose","jaw"].includes(k)?"#015eb8":"#137357";ctx.lineWidth=active?2.5:1.5;ctx.beginPath();
+  for(const [x,y] of points)ctx.lineTo(x,y);ctx.stroke();
+  if(active)for(const [x,y] of points){ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle="white";ctx.fill();ctx.stroke()}
+ }ctx.globalAlpha=1
+}
+function pos(e){const b=canvas.getBoundingClientRect();return [Math.round((e.clientX-b.left)*640/b.width),Math.round((e.clientY-b.top)*960/b.height)]}
+function near(k,[x,y]){return rows(k)?.find(r=>{const [u,v]=point(k,r);return Math.hypot(x-u,y-v)<12})}
+function edit(e){
+ if(detail()){const [x,y]=pos(e);if(drag){drag.move(x,y);detailDraw()}if(mode.value==="pins"){const {origin:[u,v],scale:s}=calibration;get("position").textContent="px "+Math.round((x-320)*s+u)+"   "+Math.round((y-80)*s+v)}return}
+ const [u,v]=pos(e),k=mode.value,[,i,rev,idx]=options[k],x=(u-320)*(i&&k!=="rear"?-1:1),y=v-80;
+ get("position").textContent=(i?"z ":"x ")+(i?320-u:u-320)+"    y "+y;
+ if(!drag)return;
+ const t=rev?Math.max(x,0):y,a=rows(k);
+ if(a.some(r=>r!==drag&&r[0]===t))return;
+ drag[0]=t;drag[idx||1]=rev?y:Math.max(x,0.1);a.sort((r,s)=>r[0]-s[0]);draw()
+}
+canvas.onpointerdown=e=>{
+ if(e.button!==0||!apply())return;
+ if(detail()){const [x,y]=pos(e),d=h=>Math.hypot(x-h.x,y-h.y);const h=controls.sort((a,b)=>d(a)-d(b))[0];if(h&&d(h)<12){saveState();drag=h;canvas.setPointerCapture(e.pointerId)}return}
+ const k=mode.value;
+ if(options[k][3]&&!plan.hair){get("err").textContent="Define hair part, sections, tracks and locks first.";return}
+ saveState();plan.proportions??={};if(!options[k][3])plan.proportions[k]??=[];
+ const a=rows(k);drag=near(k,pos(e));
+ if(!drag){drag=options[k][3]?a.reduce((l,r)=>Math.abs(l[0]+80-pos(e)[1])<Math.abs(r[0]+80-pos(e)[1])?l:r).slice():[0,0];a.push(drag)}
+ canvas.setPointerCapture(e.pointerId);edit(e)
+};
+canvas.onpointermove=edit;canvas.onlostpointercapture=()=>{drag=null;refresh()};
+canvas.oncontextmenu=e=>{e.preventDefault();if(detail())return;const k=mode.value,r=near(k,pos(e)),a=rows(k);if(!r)return;saveState();a.splice(a.indexOf(r),1);if(!a.length&&!options[k][3])delete plan.proportions[k];refresh()};
+mode.onchange=draw;
+function apply(){try{
+ const obj=JSON.parse(text.value);
+ if(obj.source!==original.source)throw Error("Image mismatch");
+ if(JSON.stringify(obj)!==JSON.stringify(plan)){saveState();plan=obj;refresh()}return true
+ }catch(e){get("err").textContent=e.message;return false}}
+get("apply").onclick=apply;get("undo").onclick=()=>{plan=historyStack.pop()||plan;refresh()};
+get("reset").onclick=()=>{saveState();plan=structuredClone(original);refresh()};
+get("save").onclick=()=>{
+ if(!apply())return;
+ for(const [k,v] of Object.entries(options))if(rows(k)&&rows(k).length<2){get("err").textContent=v[0]+" needs at least two points.";return}
+ const a=document.createElement("a");a.download="design.json";a.href=URL.createObjectURL(new Blob([text.value],{type:"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+};refresh();
+</script></html>

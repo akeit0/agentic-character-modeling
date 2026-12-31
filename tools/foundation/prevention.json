@@ -1,0 +1,119 @@
+[
+  {
+    "id": "camera",
+    "area": "References and projection",
+    "history": "Solving three unknowns from three observations gave zero reprojection error even for mismatched points.",
+    "measure": "Choose the main crop, scale, handedness, expression and axes from other sheets. Reserve independent views or intervals before fitting.",
+    "verify": "Reproject with fixed origin and scale. Keep discrepancies visible and avoid recalibrating on the check chin.",
+    "control": "Asymmetric drawings and sheets without independent obliques",
+    "source": "coordinates.md / study/first-fit.md"
+  },
+  {
+    "id": "front",
+    "area": "Visible lines and surfaces",
+    "history": "Matching silhouettes still lost inner temple edges, inner lash branches and bright gaps.",
+    "measure": "Trace outer edges, internal boundaries, branches and holes per side at native resolution. Identify adjacent regions, occluders, reappearance and paint versus relief.",
+    "verify": "Compare both ways for missing reference lines and extra output edges. Save unmatched drawing coordinates.",
+    "control": "Single paths versus branches, painted streaks versus gaps",
+    "source": "groom.md / visible-structure-review.md"
+  },
+  {
+    "id": "base",
+    "area": "Differences from base",
+    "history": "Removing a chin bump flattened the lower lip to chin transition. The base smile transferred as well.",
+    "measure": "Measure matching base sections and signed target offsets. Pair relief to keep with traits to remove. Fix openings and pivots.",
+    "verify": "Compare identical sections at base, sizing, local deformation and assembly. Disable one correction and solve another base from the same observations.",
+    "control": "Intended chin roundness versus steps, alternate base width",
+    "source": "bust-lessons.md / study/transfer.md"
+  },
+  {
+    "id": "outline",
+    "area": "Cheek, jaw and neck outlines",
+    "history": "Sparse matches left a flat chin. Hair and ear samples hid errors. Abrupt returns to the base above samples kinked cheeks before the ear.",
+    "measure": "Trace continuously from upper cheek to chin. Split at neck, ear and hair occlusions. Keep sharp turns and ends.",
+    "verify": "Compare accepted trace, design and triangles on the same rays. Check both bare temple-to-chin tangents and dips through occlusion. Reproject profile nose and mouth in another view.",
+    "control": "Strong ear rims, occlusion and a naturally sharp chin",
+    "source": "study/transfer.md / measurement.md"
+  },
+  {
+    "id": "surface",
+    "area": "Face and body relief and normals",
+    "history": "Zero inversions still left a cheek valley. Smoothing preserved it when targeting stacked eye, nose and mouth changes. Base thickness calculations also indented the torso sides.",
+    "measure": "Separate front constraints from free surfaces. Solve base offsets together. Isolate areas lacking depth evidence from eyeball scaling. Identify midline and leading points separately.",
+    "verify": "Pass interpolated silhouettes forward as surface constraints. On bare cheeks compare horizontal and vertical chord dips, recomputed and stored normals and opposing raking lights. Record regressions by scale, side and oblique angle.",
+    "control": "Grooves versus bowls, nose wings versus cheek peaks, clavicle gap versus armpits",
+    "source": "surface.md / retopology.md / study/transfer.md"
+  },
+  {
+    "id": "eyes",
+    "area": "Sockets, lids, brows and irises",
+    "history": "Outer sclera and flicks, reflections and irises, upper and lower strokes were confused. Center checks missed reversed motion at the edges.",
+    "measure": "Isolate openings, inner corners, returns, loose lashes, folds, brows and irises per eye. Map opposing edges and closing pivots.",
+    "verify": "Check iris center and lash depths separately from iris exposure in profile. Compare identical points with and without hair to determine order of side hair, liner and sclera. Test half blink, closure, upward gaze and laugh paths while preserving neutral eye depth.",
+    "control": "Absent versus unchecked lashes, shaded versus exposed sclera",
+    "source": "diagnostics.md / volume.md / measurement.md"
+  },
+  {
+    "id": "mouth",
+    "area": "Lip closure, mouth interior and jaw",
+    "history": "A realistic lower lip confused jaw motion with skin sliding. Baker pushed cheeks to hide teeth. Transferring the Opal seam to an opening separated inner walls. Retracting corners alone left the upper lip center and sides protruding. Independent vertical and depth motion folded skin behind the lower lip. In laughter the perimeter receded while surrounding skin bulged. Adding closure of the eyes sank outer cheeks. Old offsets broke jaw tracking and pinched the contour. Cheek pull canceling jaw drop let lower teeth pierce skin. Full transfer of lower lip drop lengthened the face. Shallow tooth rotation alone floated the arch into the tongue. Keeping only center and endpoints lost the intermediate arc and made a point. One-sided tooth coverage restored that point in laughter. Shion has higher corners than upper center and Fujisuzu moves upper teeth. Strong upper and corner constraints concentrated curvature above the Opal mouth. In Study a visible opening groove was mistaken for folded skin, adding unsupported contact. Equal-height slices dragged the upper lip with the lower. Old jaw motion at the tongue root broke through both sides during speech.",
+    "measure": "Compare aperture endpoints with corners. Add interior contact only with character or performance evidence. Register neutral width, closed arc, lip ends, both skin-to-mucosa seams, teeth, tongue and jaw frame. Define intent, support, sliding and stretch distribution first. Separate corner pull, jaw rotation and translation and pursing. Check sections beyond corners and thickness below lids. Stop frontal depth at the turning cheeks. Record evidence for chin, throat transition, paths from below sockets to corners and lip and cheek thickness. Set frontal opening, contour stretch, lower lip roll and tooth exposure independently. Trace the smile opening across both corners separately from teeth and outer lip color. Leave hidden columns unknown. Define confidence and use of other angles. Register both dental arches, both cheeks, jaw pivot, signed upper rim heights and lower rim independently. Flag missing evidence.",
+    "verify": "From neutral track the same tissue for stretch, depth, jaw slip, profile, cheek and jaw normals and tongue and tooth cover. At fixed scale inspect neutral, smile, partial laugh and combined blink and speech from both obliques, profile and below. Overlay equal-height sections from eyes to chin. Check far lip clearance and normal changes obliquely. Overlay chin and side contours on rigid lower tooth motion from front and both obliques. Test speech under identical area criteria and reverse expression registration order. Measure profile turns and heights at short and wide intervals. Track maximum forward motion and corresponding skin separately from the rim through all openings. Keep evaluation thresholds separate from fitting. Check upper and lower tooth tip color and root burial at incisor depth through interpolation. Separate tongue in high and low views and trace below the lip to the chin. Compare front measurements, registration, dental support solve and reload at matched columns. Record intermediate drop, arc height and lateral bends. Preserve the groove. Use tissueTurns for upper rim to nose, lower rim to chin and corners to cheeks. Follow neutral, design, in-plane and solved rimStages through the profileTurns witness to identify skin driving the outline. In oral.html compare design, reloaded leading skin, teeth and chin together.",
+    "control": "Study protrusion despite covered upper teeth. Baker laugh and small opening. Distinguish forward Oo from Ah. Perturb old offsets at fixed neutral. Test delayed chin with correct lips and Study Ee corner folds. Check improved frontal Opal chin against wider profile turns, unequal widths in dental placement and checks, fixed versus full jaw drop at equal aperture, floating white roots, teeth below the floor exposing only tongue, equal upper width and endpoints with different arcs, Shion and Botan height reversal, moving Fujisuzu upper teeth, Study Ah tongue root and subtle smile profile.",
+    "source": "smile.md / cheek.md / lip-motion.md / constraints.md / jaw.md / motion-support.md / oral-anatomy.md"
+  },
+  {
+    "id": "ears",
+    "area": "Ear, temple and hairline",
+    "history": "Close silhouette matches still hid ears or exposed them above hair. Cutting cheeks for ears pinched the lower temple.",
+    "measure": "Trace rim, lobe, window edges, hidden areas and crossing locks separately per side. Distinguish hair boundaries from ear edges. Use recessed ears only to bound cheek width.",
+    "verify": "Compare isolated and assembled frontmost ears on matching rows. Count deficits inside windows and exposure outside separately. Recheck cheek tangents and curvature after solving.",
+    "control": "Ear deficit versus fringe occlusion, intended concha",
+    "source": "fuji.md / bust-lessons.md / groom.md"
+  },
+  {
+    "id": "body",
+    "area": "Shoulders, arms and rib cage",
+    "history": "Outer shoulder matches left inner areas unconstrained. Arm rotation intersected torso at armpits and hands. Moving the neck ring alone folded the joint.",
+    "measure": "Measure neck, both strap sides, shoulder and upper arm continuously. Exclude sleeves and hair. Separate chest width and depth from arm angle. Leave space at off-frame hands and waist.",
+    "verify": "Compare intersections, turns, stretch and sections before deformation, after deformation and after joining. Save front, worst row and regression direction separately from averages. Recheck without gear.",
+    "control": "Rounded versus folded shoulder, cloth-only silhouette",
+    "source": "bust-lessons.md / retopology.md / measurement.md"
+  },
+  {
+    "id": "hair",
+    "area": "Hair flow, roots and tips",
+    "history": "Fixed offsets per lock and highlight boundaries stepped the fringe and back. Broken edges from part to tip exposed scalp in front and background in profile. Opal kept the silhouette but revealed gear behind locks obliquely.",
+    "measure": "Trace roots, paired edges, splits, overlaps, gaps, ties and tips. Separate hidden from free ends and color streaks from locks. Before setting thickness record scalp, ear, moving lashes and what shows through gaps.",
+    "verify": "Scan the outer hair vertically and around the head in continuous regions away from branches and tips. Switch between ID colors and raking light. Inspect scalp, holes, steps and highlights separately. Check forehead gaps in profile. Compare isolated and assembled hair from both obliques and below during motion.",
+    "control": "Continuous curl versus short wiggle, hidden versus broken ends",
+    "source": "groom.md / foundation.md / study/hair.md"
+  },
+  {
+    "id": "attachments",
+    "area": "Clothes, bands, hardware and accessories",
+    "history": "Band edges matched while the ring detached. Lashes and side locks collided between glasses and cheek.",
+    "measure": "Define paired edges, thickness, body support, attachments, holes, depth order and moving pivots. Separate neck hardware and cords. Measure upper and lower edges at center and ends and rear edges behind neck.",
+    "verify": "Separate frontal clearance from surface contact. Check rear paths, profile and moving clearance with all neighbors present.",
+    "control": "Projected overlap versus shared ends, decorative holes versus missing parts",
+    "source": "portrait.md / performance.md / visible-structure-review.md"
+  },
+  {
+    "id": "motion",
+    "area": "Joints and intermediate deformation",
+    "history": "Endpoints passed but partial blinks, shifting gaze, combined shoulder and neck motion and laugh blends broke. Matching Opal laugh span and height left a central slit. Assuming pressure to close both sides left a horizontal bar despite increased opening area.",
+    "measure": "Separate following edges, rigid parts, deforming surfaces and parent weights. Choose intervals where contact changes. For smiles distinguish neutral lip depth and teeth, full aperture and corner pull.",
+    "verify": "Check contact, exposure, inversion and four corners independently. Compare endpoints, intermediate and combined poses and return to neutral. Open smile edges meet only at corners. Through 1–100% strength test inner contact and crossings independently of frontal spread. Inspect magnified front, oblique, profile and normals at 12.5, 25, 33, 50 and 75%. Distinguish profile groove angles from skin folds.",
+    "control": "Rotation versus reversal, pivots safe only at rest, slit versus wide smile at equal height, Study smile closed at sides due to hidden teeth, intermediate widths and profiles of Shion, Botan and Fujisuzu",
+    "source": "volume.md / botan.md / fuji.md / performance.md / oral-anatomy.md"
+  },
+  {
+    "id": "export",
+    "area": "Export and comparison scope",
+    "history": "Assembly changed colors and occlusion. Changing density lost edges and loops.",
+    "measure": "Fix inputs, one variable, first output location, density, angles and expressions.",
+    "verify": "Resample the opened file. Separate coverage, unmeasured areas, appearance, regressions and open issues.",
+    "control": "Repeat exports, reordered vertices and shared seam normals",
+    "source": "diagnostics.md / retopology.md / compact.md"
+  }
+]

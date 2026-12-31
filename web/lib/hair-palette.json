@@ -1,0 +1,43 @@
+{
+  "values": [1, 0.65, 0.4, 0.79, 0.56, 0.25, 0.81],
+  "roles": {
+    "crown": ["Crown", 111, 166, 244],
+    "sweep": ["Temporal", 233, 92, 42],
+    "temple": ["Temple", 134, 74, 207],
+    "front": ["Fringe", 43, 204, 123],
+    "lock": ["Accent lock", 254, 184, 4],
+    "wisp": ["Fine strand", 255, 254, 254],
+    "back": ["Back of head", 56, 110, 136],
+    "side": ["Side hair", 232, 102, 196],
+    "runner": ["Flyaway", 156, 140, 30],
+    "base": ["Underlayer", 110, 108, 126],
+    "tail": ["Back hair", 48, 207, 221],
+    "bun": ["Tied hair", 239, 70, 110],
+    "root": ["Root", 171, 206, 114],
+    "cut": ["Section", 255, 172, 133]
+  },
+  "paths": {"Hairline":"crown","Fringe":"front","Temple":"temple","Sides":"side","Back":"back","Nape":"base","Crown":"crown","Tail":"tail","Wisp":"wisp","Sweep":"sweep","Locks":"lock"},
+  "botan": {
+    "Shell": "crown", "Twists": "sweep", "Temples": "temple", "Curtains": "front",
+    "Locks": "lock", "Wisps": "wisp", "Sweep": "back", "Sidelocks": "side",
+    "Runners": "runner", "Undercoat": "base", "Train": "tail", "Chignon": "bun", "Knot": "root"
+  },
+  "shion": {
+    "Crown": "crown", "Temporal": "temple", "Fringe": "front", "Locks": "lock",
+    "RootBed": "base", "Lengths": "tail", "Silk": "back"
+  },
+  "fuji": {
+    "Crown": "crown", "Temple": "temple", "Fringe": "front", "Wisps": "wisp",
+    "Nape": "back", "Tails": "tail", "TailCut": "cut", "Buns": "bun", "Roots": "root"
+  },
+  "anime": { "Bob": "crown", "Locks": "lock" },
+  "paired": {
+    "Cap": "crown", "Wings": "sweep", "Temple": "temple", "Fringe": "front", "Curtain": "side",
+    "Tuft": "lock", "Wisp": "wisp", "TailL": "tail", "TailR": "back"
+  },
+  "fringePreview": { "Fringe": "front" },
+  "baker": {
+    "Cap": "crown", "Wings": "sweep", "Temple": "temple", "Fringe": "front", "Curtain": "side",
+    "Tuft": "lock", "Wisp": "wisp", "TailL": "tail", "TailR": "back"
+  }
+}

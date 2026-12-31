@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portraits · Agentic 3D Character</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;color:#263733;margin:0;background:#f9f9f5}
+main{max-width:1360px;margin:auto;padding:0 4vw}
+header,nav,footer,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:19px 0}header{border-bottom:1px solid #cdd6d0}
+header strong,.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+a{color:#165e51} .link{background:#165e51;color:white;padding:11px 19px;text-decoration:none;border-radius:7px;display:inline-block}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:center;gap:5vw}
+#stage{height:min(74vh,830px);min-height:440px;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 37%,#fffefa,#edece4)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+nav{margin:20px 0}button{background:transparent;color:inherit;border:1px solid #cdd6d0;padding:8px 16px;border-radius:32px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:#165e51}button[aria-pressed=true]{background:#263733;color:white}
+h1{font:normal clamp(44px,5vw,66px)/1.05 Georgia,serif;margin:8px 0}
+p,footer,.note{color:#5b6a65;font-size:14px}p{margin:10px 0 20px}
+fieldset{padding:16px 0;border:0;border-top:1px solid #d9dfd9;margin:0}
+h2{margin:0 0 10px;font-size:15px}label{cursor:pointer;display:block;padding:5px 0}
+input{accent-color:#165e51;margin:0 7px 0 0}input[type=range]{width:100%;margin-top:6px}
+#status{position:absolute;inset:48% 0 auto;text-align:center;pointer-events:none}
+#status:empty{display:none}.tools{gap:6px}.tools button{font-size:13px;padding:6px 12px}
+@media(max-width:810px){#work{grid-template-columns:1fr;gap:18px}#stage{min-height:0;height:51vh}header{padding:14px 0}nav{gap:4px;margin:12px 0}button{padding:7px 10px;font-size:14px}aside{max-width:560px}fieldset label{display:inline-block;margin-right:12px}}
+</style>
+<style>
+@media(min-width:811px){
+header{padding:13px 0}nav{margin:14px 0}fieldset{padding:10px 0}h2{margin-bottom:4px}
+label{padding:3px 0}p{margin:5px 0 14px}h1{font-size:48px;margin:2px 0}
+#stage{position:sticky;top:14px}aside{font-size:14px}footer{padding:12px 0}
+}
+</style>
+<main>
+<header><strong>Agentic 3D Character</strong><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 · Models</a></header>
+<nav aria-label="Portrait" id="tabs"></nav>
+<div id="work">
+<div id="stage"><canvas aria-label="Interactive character preview"></canvas><div role="status" id="status">Loading portrait…</div></div>
+<aside><div class="eyebrow">Portrait collection</div>
+<h1 id="title"></h1><p id="info"></p>
+<fieldset><h2>Lighting</h2>
+<label><input type="checkbox" id="toon" checked>Toon shading</label>
+<label><input type="checkbox" id="sdf" checked>Face SDF</label>
+<label>Light direction <output id="degrees"></output><input type="range" id="light" min="-180" max="180" step="1" value="-22"></label>
+</fieldset>
+<fieldset><h2>Layers</h2>
+<label><input type="checkbox" id="hair" checked>Hair</label>
+<label style="display:none"><input type="checkbox" id="headphones" checked>Headphones</label>
+<label><input type="checkbox" id="accessories" checked>Accessories</label>
+<label><input type="checkbox" id="wire">Wireframe</label></fieldset>
+<fieldset><h2>Pose</h2><label>Blink<input type="range" id="blink" min="0" max="1" value="0" step=".01"></label>
+<label>Open mouth<input type="range" id="mouth" min="0" max="1" value="0" step=".01"></label>
+</fieldset>
+<fieldset><h2>View</h2><div class="tools"><button data-angle="0">Front</button><button data-angle="45">¾</button><button data-angle="90">Side</button><button data-angle="180">Back</button><button id="reset">Reset</button></div></fieldset>
+<a id="download" class="link" download>Download GLB ↓</a>
+</aside></div><footer>Drag to rotate · Scroll to zoom · Right-drag to pan<span>Experimental project made with Astra 6.3 · glTF 2.0 · Metres · Y up</span></footer>
+</main>
+<script type="module" src="./viewer.js"></script>
+</html>

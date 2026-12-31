@@ -1,0 +1,17 @@
+{
+  "id": "study",
+  "title": "Open head study",
+  "license": "CC0-1.0",
+  "author": "akeit0",
+  "sources": [
+    {
+      "file": "reference/head.png",
+      "use": "New independent head study after freezing the first build",
+      "kind": "text-to-image",
+      "provider": "OpenAI built-in image generation",
+      "prompt": "reference/prompt.md",
+      "inputImages": [],
+      "sha256": "28841c80f53abd79e2d29dee2a548a3e1779740d56ff19244f2c6dd1a26e33bf"
+    }
+  ]
+}

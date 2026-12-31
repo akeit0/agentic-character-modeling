@@ -1,0 +1,1 @@
+"""Hair geometry and contact."""

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early smile and profile</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f3;color:#192932;margin:0 auto;padding:32px 4vw 65px;max-width:1450px;font:15px/1.75 system-ui,'Yu Gothic UI',sans-serif}h1{font-size:clamp(24px,3vw,32px);letter-spacing:.04em;line-height:1.35;margin:0}h2{font-size:19px;margin:0}h3{font-size:16px}a{color:#116459;text-underline-offset:.18em}header,nav,.row,footer{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;justify-content:space-between}nav{justify-content:flex-start;gap:8px}header{margin-bottom:22px}header a,button,select{font:inherit;border-radius:6px;padding:.32em 1em;cursor:pointer;border:1px solid #c6d0cb;background:white;color:#253942;text-decoration:none}header a:first-child,button[aria-pressed=true]{background:#14574e;color:white;border-color:#14574e}button:hover{border-color:#14574e}select{font-weight:600}.row{margin:8px 0 17px}.sheet{display:grid;grid-template-columns:4.1em repeat(4,minmax(0,1fr));align-items:center;gap:5px;text-align:center}.sheet b{font-size:14px}.pic{display:block;position:relative;overflow:hidden;aspect-ratio:1.48;background:#ebe7e3}.pic img{height:100%;width:100%;object-fit:cover;display:block}.pic::after{position:absolute;inset:0;content:"";pointer-events:none}.ruled .pic::after{background:linear-gradient(90deg,#1e564136 1px,transparent 1px) center/10% 100%,linear-gradient(#1e564136 1px,transparent 1px) center/100% 14.8%}
+section{border-top:1px solid #d0d6d3;padding:20px 0;margin-top:8px}small,summary{color:#516361}summary{cursor:pointer}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px 40px}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dde0de;padding:7px 8px}th{color:#49605a;font-size:13px}td:first-child,th:first-child{text-align:left}.sheet strong,.good{color:#086856}.fail{color:#9c4727}p{margin:.55em 0}#notice{padding:.7em 0;color:#45565b}.tight .pic img{transform:scale(1.9)}.tight .pic{aspect-ratio:1.65}#view b,#view strong{font-weight:600}footer{margin-top:20px}#shot h2{margin:3px 0 10px 4px}
+@media(max-width:700px){body{padding:20px 12px;font-size:13px}.sheet{grid-template-columns:3.6em repeat(4,minmax(0,1fr));gap:2px}.sheet b,.sheet strong{font-size:11px}nav{gap:6px}button{padding:.3em .6em}.pic{aspect-ratio:1}th,td{padding:6px 3px}.tight .pic img{transform:scale(1.4)}}
+
+.traces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.trace{overflow:hidden;position:relative;background:#eee;aspect-ratio:1.44}
+.trace img,.trace svg{display:block;position:absolute;width:100%;top:50%;transform:translateY(-50%) scale(1.75)}
+.trace svg{pointer-events:none}
+.trace label{position:absolute;top:0;left:0;padding:3px 8px;background:#ffffffdb;border-radius:0 0 5px}
+#traces:has(#marks:not(:checked)):not(:has(#clean:checked)) svg{display:none}
+#traces:has(#clean:checked) img{visibility:hidden}
+.key{display:inline-flex;align-items:center;gap:8px;margin-right:14px;font-weight:600}.key:before{content:"";display:inline-block;height:3px;width:21px;background:currentColor}
+.notes{color:#45565b;font-size:14px}#time{gap:4px}#time button{padding:.25em .68em}
+@media(max-width:680px){.traces{grid-template-columns:1fr}.traces label{font-size:12px}}
+</style>
+<header><h1>Early smile</h1><nav>GALLERY_LINKS</nav></header>
+<div class="row"><select aria-label="Character and expression" id="actor">GALLERY_CASES</select>
+<nav id="angles"><button value="front">Front</button><button value="left">−45°</button><button value="right">+45°</button><button value="side">Profile</button><label><input type="checkbox" id="grid"> Grid</label></nav>
+<a id="more" href="opal/index.html">Normals, sections and strength ↗</a></div>
+<div id="shot"><h2 id="name"></h2><div class="sheet tight" id="view"></div></div>
+<div id="notice"></div>
+<section><div class="row"><h2>Change angle at fixed strength</h2><nav id="time"></nav></div><div class="sheet" id="camera"></div>
+<small>Click images for full size. Top compares mouth close-ups. Bottom includes the same region with upper lip area and chin. Both render exported GLBs with identical cameras.</small></section>
+<section id="traces">
+<div class="row"><h2 id="which"></h2><nav><label><input type="checkbox" checked id="marks"> Overlay lines</label><label><input type="checkbox" id="clean"> Hide background</label></nav></div>
+<div><span class="key" style="color:#a93759">Upper lip edge</span><span class="key" style="color:#146abc">Lower lip edge</span><span class="key" style="color:#007866">Skin toward nose and chin</span></div>
+<div class="traces" id="charts"></div>
+<p class="notes">Front left, profile right. Green traces midline skin above and below the lips. Red and blue meet at both corners. The profile shows near and far edges. Lines stop at the groove.</p>
+</section>
+<section class="pair"><div><h2>Contact width inward from corners</h2><table id="numbers"></table>
+<p class="notes">Widths in mm where opposing edges coincide in height and depth from each corner. Zero means no overlap beyond the shared corner. Gap visibility depends on display size and angle.</p></div>
+<div><h2>Reading the profile</h2><p>As the mouth opens the profile moves from upper lip to recessed corner to lower lip. A slight smile can appear as a narrow deep groove.</p>
+<p>Follow skin on the same side to see if a fold continues outside the lips. See Normals, sections and strength for cheek sections, normals and full opening.</p><p class="notes">Strength is a control value. Intermediate speed and aperture have not been verified against measured performance.</p>
+</div></section>
+<script>
+const data=GALLERY_DATA;
+const actor=document.querySelector('#actor'), view=document.querySelector('#view'), times=document.querySelector('#time');
+const levels={rest:'0',eighth:'12.5',quarter:'25',third:'33',three:'37.5',half:'50',five:'62.5',six:'75',seven:'87.5',color:'100'};
+const angles={front:'Front',left:'−45°',right:'+45°',side:'Profile'};
+let angle='front',step='third';
+times.innerHTML=Object.entries(levels).map(([k,s])=>'<button value="'+k+'">'+s+'%</button>').join('');
+function show(){
+const id=actor.value;
+const pic=(r,t,a)=>{const uri=id+'/'+r+'-'+t+'-'+a+'.png';return '<a class="pic" href="'+uri+'"><img alt="'+(r==='previous'?'Previous':'Current')+' '+levels[t]+'% '+angles[a]+'" src="'+uri+'"></a>'};
+const sheet=(keys,labels,cb)=>'<span></span>'+keys.map(k=>'<b>'+labels(k)+'</b>').join('')+'<b class="fail">Previous</b>'+keys.map(k=>cb('previous',k)).join('')+'<strong>Current</strong>'+keys.map(k=>cb('current',k)).join('');
+document.querySelector('#name').textContent=actor.selectedOptions[0].text+' '+angles[angle];
+document.querySelector('#more').href=id+'/index.html';
+view.innerHTML=sheet(['eighth','quarter','third','half'],k=>levels[k]+'%',(r,k)=>pic(r,k,angle));
+document.querySelector('#camera').innerHTML=sheet(Object.keys(angles),k=>angles[k],(r,k)=>pic(r,step,k));
+const [prev,now]=data[id];
+const pair=arr=>arr?arr.map(v=>v.toFixed(2)).join('  /  '):'Closed mouth';
+const total=q=>q.contact?(q.contact[0]+q.contact[1]).toFixed(2)+' mm':'Closed mouth';
+document.querySelector('#notice').textContent='Total inward contact width at 33% strength '+total(prev.third)+' → '+total(now.third);
+document.querySelector('#numbers').innerHTML='<tr><th>Strength</th><th>Previous left / right</th><th>Current left / right</th></tr>'+['eighth','quarter','third','half','six','color'].map(k=>'<tr><td>'+levels[k]+'%</td><td>'+pair(prev[k].contact)+'</td><td class="good">'+pair(now[k].contact)+'</td></tr>').join('');
+const q=now[step];
+document.querySelector('#which').textContent='Current edge and skin '+levels[step]+'%';
+const ink=['#a93759','#146abc','#007866','#007866'];
+function pane(a){
+ let src=id+'/current-'+step+'-'+a+'.png';
+ let paths=q.curves.map((curve,j)=>{
+  let points=curve.map(([x,y,z])=>[(.5+(a==='side'?-z:x))*1000,(.5+y)*1000].join(',')).join(' ');
+  return '<polyline points="'+points+'" stroke="'+ink[j]+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"/>';
+ }).join('');
+ return '<div class="trace"><img alt="'+angles[a]+'" src="'+src+'"><svg viewBox="0 0 1000 1000">'+paths+'</svg><label>'+angles[a]+'</label></div>'
+}
+document.querySelector('#charts').innerHTML=pane('front')+pane('side');
+for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===angle||b.value===step);
+}
+actor.onchange=show;
+for(const b of document.querySelectorAll('#angles button')) b.onclick=()=>{angle=b.value;show()};
+for(const b of times.querySelectorAll('button')) b.onclick=()=>{step=b.value;show()};
+document.querySelector('#grid').onchange=e=>document.body.classList.toggle('ruled',e.target.checked);
+show();
+</script></html>

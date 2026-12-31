@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.uv-cache/
+node_modules/
+out/
+.cache/
+.local/
+*.log
+.ruff_cache/
+.DS_Store
+
+Portraits.html
+dist/

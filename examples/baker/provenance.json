@@ -1,0 +1,40 @@
+{
+  "id": "baker",
+  "title": "Pastry courier",
+  "license": "CC0-1.0",
+  "author": "akeit0",
+  "sources": [
+    {
+      "file": "reference/sheet.png",
+      "use": "model sheet",
+      "kind": "text-to-image",
+      "provider": "OpenAI built-in image generation",
+      "prompt": "reference/prompt.md",
+      "inputImages": [],
+      "sha256": "8d1a5dd3a5305d4da96cecf13c0d198fb249b73b0061f0d68806dc057cced0f7"
+    },
+    {
+      "file": "reference/volume.png",
+      "use": "secondary portrait study, independent camera registration",
+      "kind": "image-to-image",
+      "provider": "OpenAI built-in image generation",
+      "prompt": "reference/volume.md",
+      "inputImages": [
+        "reference/sheet.png"
+      ],
+      "sha256": "81929b887c45506757457b60bc5dd7ef222cce84ea30d013d5e0f1aec0425b80"
+    },
+    {
+      "file": "reference/acting.png",
+      "use": "Expression targets, head pose and mouth checks",
+      "kind": "image-to-image",
+      "provider": "OpenAI built-in image generation",
+      "prompt": "reference/acting.md",
+      "inputImages": [
+        "reference/sheet.png",
+        "reference/volume.png"
+      ],
+      "sha256": "66f5623ee023f0ff6a8d34e830be83f8cd8b85fd1d932b04e96820f6f4eb0e23"
+    }
+  ]
+}

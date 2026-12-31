@@ -1,0 +1,452 @@
+{
+  "id": "fujisuzu",
+  "sourceSHA256": "1976215fe4e44b92c8ee660ca639080b70848aaa2ccedb5f3f4f60f2017b3b2a",
+  "meshes": {
+    "Face": {
+      "source": 3676,
+      "triangles": 3676,
+      "vertices": 1957,
+      "islands": 1,
+      "boundary": 240,
+      "euler": -1
+    },
+    "ChinInk": {
+      "source": 218,
+      "triangles": 218,
+      "vertices": 142,
+      "islands": 1,
+      "boundary": 66,
+      "euler": 0
+    },
+    "KohlR": {
+      "source": 1124,
+      "triangles": 1124,
+      "vertices": 859,
+      "islands": 26,
+      "boundary": 506,
+      "euler": 44
+    },
+    "KohlL": {
+      "source": 1124,
+      "triangles": 1124,
+      "vertices": 859,
+      "islands": 26,
+      "boundary": 506,
+      "euler": 44
+    },
+    "Lip": {
+      "source": 476,
+      "triangles": 476,
+      "vertices": 406,
+      "islands": 4,
+      "boundary": 328,
+      "euler": 4
+    },
+    "Mouth": {
+      "source": 182,
+      "triangles": 182,
+      "vertices": 132,
+      "islands": 1,
+      "boundary": 80,
+      "euler": 1
+    },
+    "Teeth": {
+      "source": 102,
+      "triangles": 102,
+      "vertices": 72,
+      "islands": 1,
+      "boundary": 40,
+      "euler": 1
+    },
+    "Tongue": {
+      "source": 205,
+      "triangles": 205,
+      "vertices": 121,
+      "islands": 1,
+      "boundary": 35,
+      "euler": 1
+    },
+    "Sclera": {
+      "source": 660,
+      "triangles": 660,
+      "vertices": 384,
+      "islands": 2,
+      "boundary": 104,
+      "euler": 2
+    },
+    "IrisR": {
+      "source": 248,
+      "triangles": 248,
+      "vertices": 140,
+      "islands": 1,
+      "boundary": 32,
+      "euler": 0
+    },
+    "Brows": {
+      "source": 128,
+      "triangles": 128,
+      "vertices": 104,
+      "islands": 2,
+      "boundary": 76,
+      "euler": 2
+    },
+    "IrisL": {
+      "source": 248,
+      "triangles": 248,
+      "vertices": 140,
+      "islands": 1,
+      "boundary": 32,
+      "euler": 0
+    },
+    "NoseInk": {
+      "source": 80,
+      "triangles": 80,
+      "vertices": 54,
+      "islands": 1,
+      "boundary": 26,
+      "euler": 1
+    },
+    "Crown": {
+      "source": 1634,
+      "triangles": 1634,
+      "vertices": 1134,
+      "islands": 24,
+      "boundary": 586,
+      "euler": 24
+    },
+    "Fringe": {
+      "source": 886,
+      "triangles": 886,
+      "vertices": 597,
+      "islands": 6,
+      "boundary": 296,
+      "euler": 6
+    },
+    "Temple": {
+      "source": 1001,
+      "triangles": 1001,
+      "vertices": 719,
+      "islands": 10,
+      "boundary": 417,
+      "euler": 10
+    },
+    "Nape": {
+      "source": 120,
+      "triangles": 120,
+      "vertices": 85,
+      "islands": 2,
+      "boundary": 46,
+      "euler": 2
+    },
+    "Tails": {
+      "source": 845,
+      "triangles": 845,
+      "vertices": 550,
+      "islands": 8,
+      "boundary": 239,
+      "euler": 8
+    },
+    "TailCut": {
+      "source": 35,
+      "triangles": 35,
+      "vertices": 43,
+      "islands": 8,
+      "boundary": 35,
+      "euler": 8
+    },
+    "Wisps": {
+      "source": 108,
+      "triangles": 108,
+      "vertices": 60,
+      "islands": 2,
+      "boundary": 12,
+      "euler": 0
+    },
+    "Buns": {
+      "source": 728,
+      "triangles": 728,
+      "vertices": 458,
+      "islands": 6,
+      "boundary": 176,
+      "euler": 6
+    },
+    "Roots": {
+      "source": 96,
+      "triangles": 96,
+      "vertices": 70,
+      "islands": 2,
+      "boundary": 40,
+      "euler": 2
+    },
+    "Throat": {
+      "source": 544,
+      "triangles": 544,
+      "vertices": 288,
+      "islands": 1,
+      "boundary": 32,
+      "euler": 0
+    },
+    "Shoulders": {
+      "source": 256,
+      "triangles": 256,
+      "vertices": 144,
+      "islands": 2,
+      "boundary": 32,
+      "euler": 0
+    },
+    "Kosode": {
+      "source": 176,
+      "triangles": 176,
+      "vertices": 108,
+      "islands": 1,
+      "boundary": 38,
+      "euler": 1
+    },
+    "Cut": {
+      "source": 92,
+      "triangles": 92,
+      "vertices": 106,
+      "islands": 8,
+      "boundary": 104,
+      "euler": 8
+    },
+    "Back": {
+      "source": 112,
+      "triangles": 112,
+      "vertices": 72,
+      "islands": 1,
+      "boundary": 30,
+      "euler": 1
+    },
+    "Piping": {
+      "source": 108,
+      "triangles": 108,
+      "vertices": 120,
+      "islands": 6,
+      "boundary": 120,
+      "euler": 6
+    },
+    "Gusset": {
+      "source": 92,
+      "triangles": 92,
+      "vertices": 76,
+      "islands": 4,
+      "boundary": 52,
+      "euler": 4
+    },
+    "Lining": {
+      "source": 168,
+      "triangles": 168,
+      "vertices": 120,
+      "islands": 2,
+      "boundary": 68,
+      "euler": 2
+    },
+    "Facing": {
+      "source": 138,
+      "triangles": 138,
+      "vertices": 166,
+      "islands": 14,
+      "boundary": 166,
+      "euler": 14
+    },
+    "Indigo": {
+      "source": 112,
+      "triangles": 112,
+      "vertices": 96,
+      "islands": 4,
+      "boundary": 72,
+      "euler": 4
+    },
+    "Lapel": {
+      "source": 160,
+      "triangles": 160,
+      "vertices": 126,
+      "islands": 2,
+      "boundary": 88,
+      "euler": 2
+    },
+    "Braid": {
+      "source": 144,
+      "triangles": 144,
+      "vertices": 114,
+      "islands": 2,
+      "boundary": 80,
+      "euler": 2
+    },
+    "Frill": {
+      "source": 432,
+      "triangles": 432,
+      "vertices": 336,
+      "islands": 4,
+      "boundary": 232,
+      "euler": 4
+    },
+    "Sleeves": {
+      "source": 252,
+      "triangles": 252,
+      "vertices": 176,
+      "islands": 2,
+      "boundary": 96,
+      "euler": 2
+    },
+    "Hem": {
+      "source": 128,
+      "triangles": 128,
+      "vertices": 102,
+      "islands": 2,
+      "boundary": 72,
+      "euler": 2
+    },
+    "Sash": {
+      "source": 192,
+      "triangles": 192,
+      "vertices": 148,
+      "islands": 3,
+      "boundary": 98,
+      "euler": 3
+    },
+    "LowerSleeves": {
+      "source": 152,
+      "triangles": 152,
+      "vertices": 120,
+      "islands": 2,
+      "boundary": 84,
+      "euler": 2
+    },
+    "ObiBow": {
+      "source": 870,
+      "triangles": 870,
+      "vertices": 612,
+      "islands": 8,
+      "boundary": 338,
+      "euler": 8
+    },
+    "Knot": {
+      "source": 144,
+      "triangles": 144,
+      "vertices": 117,
+      "islands": 3,
+      "boundary": 84,
+      "euler": 3
+    },
+    "ArmBow": {
+      "source": 356,
+      "triangles": 356,
+      "vertices": 291,
+      "islands": 8,
+      "boundary": 210,
+      "euler": 8
+    },
+    "Binding": {
+      "source": 114,
+      "triangles": 114,
+      "vertices": 96,
+      "islands": 4,
+      "boundary": 70,
+      "euler": 4
+    },
+    "BellInside": {
+      "source": 210,
+      "triangles": 210,
+      "vertices": 127,
+      "islands": 3,
+      "boundary": 36,
+      "euler": 4
+    },
+    "Suzu": {
+      "source": 296,
+      "triangles": 296,
+      "vertices": 215,
+      "islands": 7,
+      "boundary": 120,
+      "euler": 7
+    },
+    "Chain": {
+      "source": 152,
+      "triangles": 152,
+      "vertices": 106,
+      "islands": 3,
+      "boundary": 52,
+      "euler": 4
+    },
+    "Ears": {
+      "source": 416,
+      "triangles": 416,
+      "vertices": 212,
+      "islands": 2,
+      "boundary": 0,
+      "euler": 4
+    },
+    "Drops": {
+      "source": 172,
+      "triangles": 172,
+      "vertices": 138,
+      "islands": 22,
+      "boundary": 32,
+      "euler": 36
+    },
+    "HairTies": {
+      "source": 84,
+      "triangles": 84,
+      "vertices": 64,
+      "islands": 2,
+      "boundary": 40,
+      "euler": 2
+    },
+    "Bows": {
+      "source": 360,
+      "triangles": 360,
+      "vertices": 288,
+      "islands": 6,
+      "boundary": 204,
+      "euler": 6
+    },
+    "Streamers": {
+      "source": 164,
+      "triangles": 164,
+      "vertices": 129,
+      "islands": 2,
+      "boundary": 90,
+      "euler": 2
+    },
+    "Stamens": {
+      "source": 46,
+      "triangles": 46,
+      "vertices": 35,
+      "islands": 4,
+      "boundary": 16,
+      "euler": 4
+    },
+    "Blossoms": {
+      "source": 336,
+      "triangles": 336,
+      "vertices": 188,
+      "islands": 10,
+      "boundary": 0,
+      "euler": 20
+    }
+  },
+  "files": {
+    "portrait": {
+      "bytes": 5368316,
+      "triangles": 20902,
+      "sha256": "bb90492947e7c6519613c0545a6b79ab77d9e3b46acde9a1f9be468fed4e3bff"
+    },
+    "base": {
+      "bytes": 4742412,
+      "triangles": 12259,
+      "sha256": "9d8b19fef1a60dd52632345e3925cad5d4d0edb313cc4938924fe377eabca3d9"
+    },
+    "hair": {
+      "bytes": 896748,
+      "triangles": 5453,
+      "sha256": "726c00659e7e88c38b87359bdcc367c96fd0f2313d033b3fbb22cca9eae37677"
+    },
+    "accessories": {
+      "bytes": 704196,
+      "triangles": 3190,
+      "sha256": "b2149616039c7ff96e11cea2763d9becdedc49802603b1bb2758f1272e8399ff"
+    }
+  }
+}

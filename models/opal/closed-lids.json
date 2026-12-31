@@ -1,0 +1,84 @@
+{
+  "source": "proposal.png",
+  "space": "pixels",
+  "order": "Lower edge of the main stroke from inner to outer corner, excluding spikes and extensions.",
+  "laugh": {
+    "left": [
+      [
+        254,
+        759
+      ],
+      [
+        243,
+        753
+      ],
+      [
+        230,
+        749
+      ],
+      [
+        217,
+        747
+      ],
+      [
+        205,
+        746
+      ],
+      [
+        192,
+        747
+      ],
+      [
+        180,
+        750
+      ],
+      [
+        167,
+        756
+      ],
+      [
+        155,
+        763
+      ]
+    ],
+    "right": [
+      [
+        339,
+        759
+      ],
+      [
+        350,
+        753
+      ],
+      [
+        362,
+        749
+      ],
+      [
+        375,
+        747
+      ],
+      [
+        387,
+        746
+      ],
+      [
+        400,
+        747
+      ],
+      [
+        413,
+        750
+      ],
+      [
+        425,
+        756
+      ],
+      [
+        435,
+        763
+      ]
+    ]
+  },
+  "inferred": "Center rise above the endpoint chord is about 15% of eye width and thickness about 12%. Skin is assumed to meet just above this edge. Infer a downward blink arc and thinner line from the closed base."
+}

@@ -1,0 +1,52 @@
+{
+  "shion": {
+    "hair": "RootBed Temporal Lengths Crown Fringe Locks",
+    "accessories": "Ormolu GoldBraid Pearls CutGlass Rims Temples NosePads Pendant EarringStone Drops Lenses Filigree Tassel Silk",
+    "base": "Skin Oral Kohl Brocade Facing Teeth Tongue IrisL IrisR Sclera Lashes OverhangL OverhangR Brows Ears Contact Welt Binding Lining Piping Placket CorneaL CorneaR Return"
+  },
+  "fujisuzu": {
+    "hair": "Crown Fringe Temple Nape Tails TailCut Wisps Buns Roots",
+    "accessories": "ObiBow Knot ArmBow BellInside Suzu Chain Drops HairTies Bows Streamers Stamens Blossoms",
+    "base": "Face ChinInk KohlR KohlL Lip Mouth Teeth Tongue Sclera IrisR Brows IrisL NoseInk Throat Shoulders Kosode Cut Back Piping Gusset Lining Facing Indigo Lapel Braid Frill Sleeves Hem Sash LowerSleeves Binding Ears"
+  },
+  "botan": {
+    "hair": "Undercoat Sweep Chignon Knot Curtains Shell Temples Locks Wisps Twists Runners Sidelocks Train",
+    "accessories": "Petals Sepals Calyx DanceL DanceLThread DanceR DanceRThread RubyL RubyLThread RubyR RubyRThread Kanzashi Necklace Agate Musubi Foot",
+    "base": "Skin Kohl Lashes IrisL IrisR OverhangL OverhangR Sclera Brows Return Contact Oral Teeth Tongue Ears Outer Brocade Silk Lapels Turned Lining"
+  },
+  "baker": {
+    "hair": "Cap Fringe Wisp Curtain Temple Wings Tuft TailL TailR",
+    "accessories": "Ribbons",
+    "base": "Skin Kohl Lashes IrisL IrisR OverhangL OverhangR Sclera Brows Contact Oral Teeth Tongue Ears",
+    "budget": {
+      "Cap": 1900,
+      "Fringe": 5400,
+      "Wisp": 2000,
+      "Curtain": 2200,
+      "Temple": 2700,
+      "Wings": 2600,
+      "Tuft": 580,
+      "TailL": 4100,
+      "TailR": 4100,
+      "Ribbons": 1800
+    }
+  },
+  "opal": {
+    "hair": "Fringe",
+    "accessories": "Webbing Hairpins",
+    "headphones": "Headphones",
+    "earPad": {
+      "mesh": "Fringe", "centerYZ": [0.192,-0.011],
+      "radiusYZ": [0.052,0.050], "insideX": 0.085, "compression": 0.78
+    },
+    "base": "Skin Kohl Lashes IrisL IrisR OverhangL OverhangR Sclera Brows Contact Oral Teeth Tongue Ears Fold Torso Drape",
+    "cut": -0.043,
+    "budget": {
+      "Fringe": 23800,
+      "Headphones": 6200,
+      "Webbing": 6600,
+      "Drape": 1900,
+      "Torso": 3900
+    }
+  }
+}

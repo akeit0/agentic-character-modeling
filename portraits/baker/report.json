@@ -1,0 +1,220 @@
+{
+  "id": "baker",
+  "sourceSHA256": "7dbce07ec2771d03cd30755f9fd65178c09e40807c418cfda6b27fdcd1e8ca64",
+  "meshes": {
+    "Skin": {
+      "source": 17728,
+      "triangles": 17728,
+      "vertices": 8978,
+      "islands": 1,
+      "boundary": 232,
+      "euler": -2
+    },
+    "Kohl": {
+      "source": 1122,
+      "triangles": 1122,
+      "vertices": 670,
+      "islands": 2,
+      "boundary": 218,
+      "euler": 0
+    },
+    "Lashes": {
+      "source": 1884,
+      "triangles": 1884,
+      "vertices": 970,
+      "islands": 14,
+      "boundary": 0,
+      "euler": 28
+    },
+    "IrisL": {
+      "source": 1282,
+      "triangles": 1282,
+      "vertices": 682,
+      "islands": 1,
+      "boundary": 80,
+      "euler": 1
+    },
+    "IrisR": {
+      "source": 1282,
+      "triangles": 1282,
+      "vertices": 682,
+      "islands": 1,
+      "boundary": 80,
+      "euler": 1
+    },
+    "OverhangL": {
+      "source": 528,
+      "triangles": 528,
+      "vertices": 315,
+      "islands": 1,
+      "boundary": 100,
+      "euler": 1
+    },
+    "OverhangR": {
+      "source": 528,
+      "triangles": 528,
+      "vertices": 315,
+      "islands": 1,
+      "boundary": 100,
+      "euler": 1
+    },
+    "Sclera": {
+      "source": 4784,
+      "triangles": 4784,
+      "vertices": 2544,
+      "islands": 2,
+      "boundary": 300,
+      "euler": 2
+    },
+    "Brows": {
+      "source": 388,
+      "triangles": 388,
+      "vertices": 284,
+      "islands": 2,
+      "boundary": 176,
+      "euler": 2
+    },
+    "Contact": {
+      "source": 624,
+      "triangles": 624,
+      "vertices": 364,
+      "islands": 1,
+      "boundary": 104,
+      "euler": 0
+    },
+    "Oral": {
+      "source": 364,
+      "triangles": 364,
+      "vertices": 209,
+      "islands": 1,
+      "boundary": 52,
+      "euler": 1
+    },
+    "Teeth": {
+      "source": 2640,
+      "triangles": 2640,
+      "vertices": 1464,
+      "islands": 2,
+      "boundary": 284,
+      "euler": 2
+    },
+    "Tongue": {
+      "source": 1152,
+      "triangles": 1152,
+      "vertices": 625,
+      "islands": 1,
+      "boundary": 96,
+      "euler": 1
+    },
+    "Ears": {
+      "source": 2992,
+      "triangles": 2992,
+      "vertices": 1500,
+      "islands": 2,
+      "boundary": 0,
+      "euler": 4
+    },
+    "Cap": {
+      "source": 11022,
+      "triangles": 1900,
+      "vertices": 1036,
+      "islands": 1,
+      "boundary": 170,
+      "euler": 1
+    },
+    "Fringe": {
+      "source": 35700,
+      "triangles": 5394,
+      "vertices": 2717,
+      "islands": 10,
+      "boundary": 0,
+      "euler": 20
+    },
+    "Wisp": {
+      "source": 20400,
+      "triangles": 2800,
+      "vertices": 1408,
+      "islands": 4,
+      "boundary": 0,
+      "euler": 8
+    },
+    "Curtain": {
+      "source": 16592,
+      "triangles": 2414,
+      "vertices": 1211,
+      "islands": 2,
+      "boundary": 0,
+      "euler": 4
+    },
+    "Temple": {
+      "source": 20468,
+      "triangles": 2900,
+      "vertices": 1458,
+      "islands": 4,
+      "boundary": 0,
+      "euler": 8
+    },
+    "Wings": {
+      "source": 21420,
+      "triangles": 2866,
+      "vertices": 1437,
+      "islands": 2,
+      "boundary": 0,
+      "euler": 4
+    },
+    "Tuft": {
+      "source": 3128,
+      "triangles": 580,
+      "vertices": 292,
+      "islands": 1,
+      "boundary": 0,
+      "euler": 2
+    },
+    "TailL": {
+      "source": 41824,
+      "triangles": 5206,
+      "vertices": 2643,
+      "islands": 20,
+      "boundary": 0,
+      "euler": 40
+    },
+    "TailR": {
+      "source": 41756,
+      "triangles": 5438,
+      "vertices": 2759,
+      "islands": 20,
+      "boundary": 0,
+      "euler": 40
+    },
+    "Ribbons": {
+      "source": 6000,
+      "triangles": 1800,
+      "vertices": 1162,
+      "islands": 8,
+      "boundary": 504,
+      "euler": 10
+    }
+  },
+  "files": {
+    "portrait": {
+      "bytes": 4867872,
+      "triangles": 68596,
+      "sha256": "5707f9f35b24eb2cdaa040c63d51e1eb0c3e4cafca66f8a13ed58f9b06bbd754"
+    },
+    "base": {
+      "bytes": 3473040,
+      "triangles": 37298,
+      "sha256": "633c94fa8dc7734713e64b631e7a6caef8f8d83b88bf3b47663274c905a7812f"
+    },
+    "hair": {
+      "bytes": 1313788,
+      "triangles": 29498,
+      "sha256": "82dbbeb756565ce64de4992a765488739664ed858fcbd24f9158e2744a110d40"
+    },
+    "accessories": {
+      "bytes": 83140,
+      "triangles": 1800,
+      "sha256": "ae271e0dfd90d45e0be1a661c8f3bb1fb30a8a62c5c8199104dc01729b2b43e7"
+    }
+  }
+}

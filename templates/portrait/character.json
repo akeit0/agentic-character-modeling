@@ -1,0 +1,37 @@
+{
+  "base": 625,
+  "metresPerUnit": 0.00056,
+  "head": {
+    "bilateral": true,
+    "pivot": [
+      0,
+      335,
+      -8
+    ],
+    "neck": [
+      0,
+      465,
+      11
+    ],
+    "fraction": 0.33,
+    "blend": {
+      "head": [
+        318,
+        442
+      ],
+      "base": [
+        395,
+        492
+      ],
+      "jaw": [
+        -8,
+        102
+      ],
+      "offset": [
+        105,
+        50
+      ]
+    }
+  },
+  "palette": {}
+}

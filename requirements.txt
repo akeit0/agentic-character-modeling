@@ -1,0 +1,5 @@
+numpy==2.5.5
+scipy==1.18.1
+Pillow==13.0.0
+embreex==4.4.0.post1
+opencv-python-headless==5.1.0.95

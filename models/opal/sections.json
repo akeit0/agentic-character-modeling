@@ -1,0 +1,59 @@
+{
+  "source": "branches.json",
+  "note": "Each parent defines depth priority, roundness, branch swell onset and children ordered along flow rows. Hidden roots, depth and branching are estimates.",
+  "round": 0.102,
+  "over": 0.255,
+  "rise": [3, 22],
+  "release": 17,
+  "branch": 0.112,
+  "parents": {
+    "fringe": [10, 1, 14, "fringeL middleL middle middleR fringeR"],
+    "arcR": [6, 0.92, 17, "twigR wingR"],
+    "arcL": [6, 0.92, 18, "wingL twigL"],
+    "sideR": [8, 1, 24, "cheekR innerR lowerR longR edgeR"],
+    "sideL": [8, 1, 23, "edgeL longL lowerL innerL cheekL"],
+    "outerR": [4, 1, 27, "behindR padR outerR flyR outer2R outer3R"],
+    "outerL": [4, 1, 27, "outer3L outer2L flyL padL behindL"],
+    "backR": [2, 1, 34, "shellR rearR rear2R deepR"],
+    "backL": [2, 1, 32, "deepL rear2L rearL shellL"],
+    "center": [7, 1.12, 31, "baseR base baseL"]
+  },
+  "order": [
+    [
+      "center",
+      ["baseL", "baseR"],
+      ["deepL", "deepR"],
+      [180],
+      85,
+      315
+    ],
+    [
+      "rearR",
+      ["outer3R"],
+      ["shellR"],
+      [125],
+      110,
+      325
+    ],
+    [
+      "rearL",
+      ["outer3L"],
+      ["shellL"],
+      [-125],
+      110,
+      325
+    ],
+    [
+      "fringe",
+      ["fringeL", "fringeR"],
+      ["twigL", "twigR"],
+      [0],
+      85,
+      185
+    ]
+  ],
+  "colors": ["#56b6a3", "#7fa9eb", "#7fa9eb", "#9a77ca", "#9a77ca", "#cc6a96", "#cc6a96", "#f4ae6e", "#f4ae6e", "#65aec4"],
+  "seating": {
+    "center": [0.305, 0.11, 0.032]
+  }
+}

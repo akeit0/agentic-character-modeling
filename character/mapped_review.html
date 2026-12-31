@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare locks with the drawing</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7f1;color:#392827;font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif;max-width:1470px;margin:auto;padding:2vh 3vw 5vh}
+h1{font-size:clamp(22px,3vw,32px);font-weight:600;margin:0}
+header,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a{color:#8f3426;text-underline-offset:4px}header nav a:first-child{color:white;background:#733d34;padding:9px 16px;border-radius:6px;text-decoration:none}
+.controls{margin:14px 0;padding:10px 0;border-block:1px solid #ddcfc1}
+button,select{font:inherit;background:#fff;border:1px solid #d6c8bd;color:#5c3f38;padding:4px 12px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#784637;color:white;border-color:#784637}
+label{cursor:pointer}input{accent-color:#91442d;vertical-align:middle}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:min(100%,161vh);margin:auto}
+figure{margin:0}figcaption{padding-bottom:5px;font-weight:650}
+.crop{overflow:hidden;aspect-ratio:1;position:relative;background:#f5f1e9;border-radius:9px}
+.crop>div{position:absolute;inset:0;transform:scale(var(--scale,1));transform-origin:var(--center,50% 50%)}
+.crop img,.crop svg{position:absolute;inset:0;width:100%;height:100%}
+.crop .sheet{width:auto;height:auto;max-width:none}
+#overlay{opacity:0}.crop svg{pointer-events:none;opacity:.75}
+.grid .crop:after{content:"";position:absolute;inset:0;background-size:10% 10%;background-image:linear-gradient(#923e3433 1px,transparent 1px),linear-gradient(90deg,#923e3433 1px,transparent 1px)}
+p{color:#755950}details{margin-top:18px;border-top:1px solid #d9c9bd;padding:12px 0}summary{cursor:pointer;font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.strip img{width:100%;display:block;border-radius:7px}
+table{border-collapse:collapse;width:100%}th,td{padding:4px 10px;text-align:left;border-bottom:1px solid #e1d6cc}
+@media(max-width:670px){body{font-size:12px}main{gap:4px}.strip{grid-template-columns:1fr 1fr}.controls{gap:8px}button,select{padding:4px 7px}}
+</style>
+<header><h1></h1><nav><a href="groom.html">3D view ↗</a><a href="groom.glb" download>GLB</a><a href="flow.json">Checks</a></nav></header>
+<div class="controls"><nav id="views"></nav><nav><label><input type="checkbox" id="showLines">Reference edges</label><label><input type="checkbox" id="grid">Grid</label><select id="zoom" aria-label="Zoom region"><option>Overview</option><option>Fringe</option><option>Part</option><option>Ear locks and ties</option></select></nav></div>
+<main><figure><figcaption>Drawing</figcaption><div class="crop"><div><img id="src" class="sheet" alt="Model sheet"></div></div></figure>
+<figure><figcaption id="label">Rebuilt hair</figcaption><div class="crop"><div><img id="render" alt="Rebuilt hair"><img id="overlay" class="sheet" alt=""><div id="drawing"></div></div></div></figure></main>
+<div class="controls"><nav><label>Overlay drawing <input id="opacity" type="range" min="0" max="100" value="0"></label><output>0%</output></nav>
+<nav><select id="look" aria-label="Front display"><option value="ref0">Neutral</option><option value="idsref0">Mesh IDs</option><option value="bare">Clay</option><option value="normal">Normals</option><option value="half">Half blink</option><option value="blink">Eyes closed</option><option value="happy">Smile</option><option value="laugh">Laugh</option></select>
+<label><input id="old" type="checkbox">Previous build</label></nav></div>
+<p>The front view drives the fit. Other angles are references. Dashed lines are estimates. Mesh colours identify separate pieces independently of the drawing palette.</p>
+<details open><summary>Check wrap and tips</summary><div class="strip" id="turn"></div></details>
+<details><summary>Matching lock coverage from the front</summary><p>For each drawing region excluding ribbons, identify the first surface hit from the front. This measure excludes protrusions outside the drawing.</p><table><thead><tr><th>Drawing region</th><th>Pixels with the matching lock in front</th><th>Coverage</th></tr></thead><tbody></tbody></table></details>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+document.title=document.querySelector("h1").textContent=data.title+" · Hair comparison";
+let selected=0;
+const imgs=[$('src'),$('overlay')];
+for(const [i,ref] of data.refs.entries()){
+ const b=document.createElement("button");b.textContent=ref.label;b.dataset.index=i;
+ b.onclick=()=>{selected=i;$('look').value='ref0';$('zoom').selectedIndex=0;update()};$('views').append(b);
+}
+function update(){
+ const i=selected,front=i===0;
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.index===i));
+ const ref=data.refs[i], [x,y,r,b]=ref.crop,size=Math.max(r-x,b-y);
+ $('old').disabled=!ref.old;
+ if(!ref.old)$('old').checked=false;
+ for(const img of imgs){
+   if(img.getAttribute('src')!==ref.image)img.src=ref.image;
+   Object.assign(img.style,{width:ref.size[0]/size*100+'%',left:(size-r-x)/2/size*100+'%',top:(size-b-y)/2/size*100+'%'});
+ }
+ $('look').disabled=!front||$('old').checked;
+ $('showLines').disabled=!front;
+ $('drawing').style.display=front&&$('showLines').checked?'block':'none';
+ $('label').textContent=$('old').checked?'Previous build':'Rebuilt hair';
+ $('render').src=($('old').checked?data.old:'')+'groom-'+($('old').checked?data.refs[i].old:front?$('look').value:'ref'+i)+'.png';
+ $('overlay').style.opacity=$('opacity').value/100;
+ document.querySelector('output').textContent=$('opacity').value+'%';
+ document.body.classList.toggle('grid',$('grid').checked);
+ const [s,c]=[[1,'50% 50%'],[1.85,'50% 17%'],[2.8,'52% 3%'],[1.28,'50% 83%']][$('zoom').selectedIndex];
+ document.body.style.setProperty('--scale',s);document.body.style.setProperty('--center',c)
+}
+$('drawing').innerHTML=data.svg;
+const svg=$('drawing').firstChild;
+svg.setAttribute('viewBox',data.viewBox);
+for(const key of ['colors','detail'])svg.querySelector('#'+key).remove();
+svg.querySelector('#lines').setAttribute('stroke','#2b163c');
+for(const id of ['old','opacity','look','showLines','grid','zoom'])$(id).oninput=update;
+$('showLines').checked=location.pathname.endsWith("projection.html");
+for(const [key,label] of Object.entries({left:'Left oblique',right:'Right oblique',side:'Side',v2:'Rear oblique',top:'From above',low:'From below',blink:'Eyes closed',laugh:'Laugh'})){
+ const a=document.createElement("a"),img=new Image();a.href=img.src='groom-'+key+'.png';img.alt=label;a.append(img,label);$('turn').append(a)
+}
+for(const [label,same,n] of data.rows){
+ const row=document.createElement('tr');
+ for(const text of [label,same+' / '+n,n?(100*same/n).toFixed(1)+'%':'—']){const cell=document.createElement('td');cell.textContent=text;row.append(cell)}
+ document.querySelector('tbody').append(row)
+}
+update();
+</script></html>

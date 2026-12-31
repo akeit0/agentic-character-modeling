@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hair flow and 3D review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;color:#312c42;font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif}
+main{max-width:1210px;margin:auto;padding:20px 4%}
+header,nav{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #dedad5;padding-bottom:12px}
+h1{font-size:20px;margin:0} a{color:#695486;text-underline-offset:4px}
+canvas{width:100%;height:68vh;display:block;cursor:grab;touch-action:none;background:radial-gradient(#fff,#f6f4ef 76%)}
+canvas:active{cursor:grabbing}button{font:inherit;color:inherit;background:white;border:1px solid #dedad5;padding:5px 12px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:#4e4264;color:white}
+nav{justify-content:center}nav+nav{margin-top:10px}
+p{font-size:13px;text-align:center;color:#60576e;margin:10px auto}
+@media(max-width:620px){canvas{height:56vh}button{font-size:13px;padding:5px 8px}main{padding-top:10px}}
+</style>
+<main><header><h1>Overall hair flow</h1><a href="model.html">View face and expressions ↗</a></header>
+<canvas></canvas>
+<nav id="angles"></nav>
+<nav><button id="lines" aria-pressed="false">Flow lines</button><button id="locks" aria-pressed="false" hidden>Lock colors</button><button id="separate" aria-pressed="false" hidden>Spread locks</button><button id="normal" aria-pressed="false">Normals</button><button id="reset">Reset view</button></nav>
+<p>Drag to rotate and scroll to zoom. Lines follow matching columns from root to tip in 3D.</p>
+</main>
+<!-- bundle -->
+</html>

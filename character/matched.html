@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing and fitted shape</title>
+<style>
+*{box-sizing:border-box}
+body{background:#edf1f3;color:#1b3039;font:15px system-ui,sans-serif;margin:0}
+main{width:min(1480px,98%);margin:auto;padding:14px 18px}
+h1{font-size:20px;display:inline;margin-right:1em}
+header,aside,nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+a{color:#1a5768}header{padding-bottom:10px}header a:first-of-type{margin-left:auto}
+button,select{border:1px solid #c2d0d3;background:#fff;border-radius:6px;color:#24414c;padding:6px 10px;cursor:pointer}
+button[aria-pressed=true]{background:#155b65;color:#fff;border-color:#155b65}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;border-radius:10px;overflow:hidden;background:#fff;border:1px solid #d1dbdc}
+figcaption{font-weight:600;padding:8px 13px}
+canvas{cursor:crosshair;touch-action:none;display:block;width:100%;height:clamp(290px,64vh,880px)}
+aside{margin:10px 0}label{margin-left:10px}input{vertical-align:middle;max-width:130px}
+output{margin-left:auto;color:#12545a;font:14px monospace}
+p{margin:12px 0 0}small{display:block;padding-top:10px;color:#566972}
+@media(max-width:700px){main{padding:10px}section{grid-template-columns:1fr}canvas{height:37vh}label{margin-left:0}}
+</style>
+<main>
+<header><h1>Drawing and fitted shape</h1><a href="projection.html">Measurements and residuals</a> <a href="model.html">Rotate model</a> <a href="decision.md">Decision log</a></header>
+<nav id="nav"></nav>
+<p id="guide"></p>
+<aside>
+<button id="closer" aria-label="Zoom in">+</button><button id="further" aria-label="Zoom out">−</button>
+<button id="reset">Reset view</button><label>Grid <select id="step"><option value="0">None</option><option>1</option><option>5</option><option>10</option><option>25</option><option>50</option></select> px</label>
+<label>Overlay drawing on right <input id="mix" type="range" value="0" min="0" max="100"></label>
+<button id="half">Translucent</button><button id="bare">No overlay</button>
+<span id="traceTools" hidden>
+<button id="trace" aria-pressed="false">Show landmarks</button>
+<button id="focus">Enlarge landmarks</button> <b style="color:#ab431b">Drawing</b>  /  <b style="color:#056863">Current skin</b>
+</span>
+<output id="readout"></output>
+</aside>
+<section>
+<figure><figcaption>Drawing</figcaption><canvas></canvas></figure>
+<figure><figcaption>Current model</figcaption><canvas></canvas></figure>
+</section>
+<small>Drag and scroll to move both views together. Crosshairs and grid use drawing coordinates. Switching hair visibility within a region preserves position and zoom.</small>
+</main>
+<script>
+const [sources,items]=/*REGISTERED*/;
+const $=id=>document.getElementById(id);
+const canvases=Array.from(document.querySelectorAll('canvas'));
+const images=new Map();
+let current, x,y,zoom,drag,pointer;
+function bitmap(url){
+ if(!images.has(url)){
+   const img=new Image();images.set(url,img);
+   img.onload=show;img.onerror=()=>{$('guide').textContent="Matching drawing or render unavailable."};
+   img.src=url;
+ }
+ return images.get(url);
+}
+function scale(c){return zoom*Math.min(c.clientWidth/current.box[2],c.clientHeight/current.box[3])}
+function draw(c,pos){
+ const w=c.clientWidth,h=c.clientHeight,s=scale(c),d=devicePixelRatio;
+ c.width=Math.round(w*d);c.height=Math.round(h*d);
+ const ctx=c.getContext("2d");
+ ctx.setTransform(s*d,0,0,s*d,(w/2-s*x)*d,(h/2-s*y)*d);
+ const a=bitmap(sources[current.source]),b=bitmap("model-"+current.name+".png");
+ if(pos===1&&b.naturalWidth)ctx.drawImage(b,...current.placement);
+ ctx.globalAlpha=pos?Number($("mix").value)/100:1;
+ if(a.naturalWidth)ctx.drawImage(a,0,0);
+ ctx.globalAlpha=1;
+ const low=x-w/(2*s),hi=x+w/(2*s),top=y-h/(2*s),end=y+h/(2*s);
+ const spacing=Number($('step').value);
+ if(spacing>0&&spacing*s>=2){
+   ctx.beginPath();ctx.lineWidth=.75/s;ctx.strokeStyle="#27597357";
+   for(let v=Math.ceil(low/spacing)*spacing;v<hi;v+=spacing){ctx.moveTo(v,top);ctx.lineTo(v,end)}
+   for(let v=Math.ceil(top/spacing)*spacing;v<end;v+=spacing){ctx.moveTo(low,v);ctx.lineTo(hi,v)}
+   ctx.stroke()
+ }
+ if(current.trace&&$('trace').getAttribute("aria-pressed")==="true"){
+  const t=current.trace;
+  ctx.save();
+  for(const [points,color] of [[t.source,'#be460f'],[t.model,'#007e78']].slice(0,pos+1)){
+   ctx.strokeStyle=ctx.fillStyle=color;
+   if(t.kind==='line'){
+    ctx.beginPath();ctx.setLineDash([4/s,4/s]);ctx.lineWidth=1/s;
+    ctx.moveTo(...points[0]);ctx.lineTo(...points.at(-1));ctx.stroke();
+    ctx.setLineDash([]);ctx.beginPath();ctx.lineWidth=1.8/s;
+    for(const p of points)ctx.lineTo(...p);
+    ctx.stroke();
+   }
+   for(const [u,v] of points){
+    ctx.beginPath();
+    if(t.kind==='line'){ctx.arc(u,v,2.3/s,0,2*Math.PI);ctx.fill()}
+    else{ctx.lineWidth=1.6/s;ctx.arc(u,v,(color==='#be460f'?9:5)/s,0,2*Math.PI);ctx.stroke()}
+   }
+  }
+  ctx.restore();
+ }
+ if(pointer){
+  ctx.beginPath();ctx.lineWidth=1/s;ctx.strokeStyle="#147970";ctx.moveTo(low,pointer[1]);ctx.lineTo(hi,pointer[1]);ctx.moveTo(pointer[0],top);ctx.lineTo(pointer[0],end);ctx.stroke();
+ }
+}
+function show(){
+ if(!current)return;
+ canvases.forEach(draw);$('readout').textContent=(pointer?'X '+pointer[0].toFixed(1)+'  Y '+pointer[1].toFixed(1)+' px   ':'')+zoom.toFixed(1)+' ×';
+}
+function home(){const [l,t,w,h]=current.box;x=l+w/2;y=t+h/2;pointer=null;zoom=1;show()}
+function magnify(k,p=[x,y]){
+ const z=Math.min(36,Math.max(1,zoom*k));
+ x=p[0]+(x-p[0])*zoom/z;y=p[1]+(y-p[1])*zoom/z;zoom=z;show()
+}
+for(const c of canvases){
+ const at=e=>{const r=c.getBoundingClientRect();return [x+(e.clientX-r.left-r.width/2)/scale(c),y+(e.clientY-r.top-r.height/2)/scale(c)]};
+ c.onpointerdown=e=>{drag=at(e);c.setPointerCapture(e.pointerId)};
+ c.onlostpointercapture=()=>drag=null;
+ c.onpointerleave=()=>{pointer=null;show()};
+ c.onpointermove=e=>{pointer=at(e);if(drag){x+=drag[0]-pointer[0];y+=drag[1]-pointer[1];pointer=drag}show()};
+ c.addEventListener('wheel',e=>{e.preventDefault();magnify(e.deltaY>0?.8:1.25,at(e))},{passive:false});
+}
+items.forEach((panel,i)=>{
+ const el=document.createElement("button");el.textContent=panel.title;
+ el.onclick=()=>{
+   const same=current&&current.source===panel.source&&current.box.every((v,k)=>v===panel.box[k]);
+   current=panel;$("guide").textContent=panel.guide;
+   $('traceTools').hidden=!panel.trace;
+   if(location.hash!=='#'+encodeURIComponent(panel.title))location.replace('#'+encodeURIComponent(panel.title));
+   for(const btn of $('nav').children)btn.setAttribute('aria-pressed',String(btn===el));
+   if(same)show();else{$('mix').value=0;home()}
+ };
+ $('nav').append(el);
+});
+function markers(on){
+ $('trace').setAttribute('aria-pressed',String(on));$('trace').textContent=on?'Hide landmarks':'Show landmarks';show();
+}
+$('trace').onclick=()=>markers($('trace').getAttribute('aria-pressed')!=='true');
+$('focus').onclick=()=>{
+ const t=current.trace, points=[...t.source,...t.model];
+ const bounds=i=>{const v=points.map(p=>p[i]);return [Math.min(...v),Math.max(...v)]};
+ const [l,r]=bounds(0),[a,b]=bounds(1);
+ x=(l+r)/2;y=(a+b)/2;pointer=null;
+ zoom=Math.max(1,Math.min(t.kind==='line'?12:3,.72*current.box[2]/(r-l),.72*current.box[3]/(b-a)));
+ markers(true);
+};
+$('half').onclick=()=>{$('mix').value=50;show()};$('bare').onclick=()=>{$('mix').value=0;show()};
+$('mix').oninput=show;$('step').onchange=show;$('reset').onclick=home;$('closer').onclick=()=>magnify(1.5);$('further').onclick=()=>magnify(1/1.5);
+function jump(){
+ let title;try{title=decodeURIComponent(location.hash.slice(1))}catch{}
+ const index=items.findIndex(p=>p.title===title);
+ if(index<0||current!==items[index])$('nav').children[Math.max(index,0)].click();
+}
+addEventListener('resize',show);addEventListener('hashchange',jump);jump();
+</script></html>

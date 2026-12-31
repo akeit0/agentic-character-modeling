@@ -1,0 +1,617 @@
+{
+  "title": "Baker",
+  "groups": {
+    "sweep": [
+      "Center foreground diagonal lock",
+      "#28baa4",
+      "Bows screen left from the part, crosses over the lower center lock and returns to the inner right brow. Keep the narrow right tip in front."
+    ],
+    "coreTip": [
+      "Lower central tips",
+      "#98da87",
+      "Rounded tip descending toward the nose bridge with a fine line along its left. Top behind the diagonal lock. Root count uncertain."
+    ],
+    "sliver": [
+      "Fine center-left lock",
+      "#f5af57",
+      "Tapers left of the brow gap with skin visible between strands. May share a root at the part."
+    ],
+    "wingL": [
+      "Left fringe",
+      "#76a5ee",
+      "Drops from the left crown valley to the outer eye. Includes the fine tip crossing the brow."
+    ],
+    "wingR": [
+      "Right fringe",
+      "#bb92ee",
+      "Frames the triangular forehead opening right of center. Separate the short return outside the brow from the outer eye tip."
+    ],
+    "cheekL": [
+      "Left cheek curl",
+      "#f7828b",
+      "Passes outside the left eye and curls inward from above the ear to the cheek in front of the longer lock."
+    ],
+    "cheekR": [
+      "Right cheek curl",
+      "#f78aa9",
+      "Bends from beside the right eye to the cheek. Check against the foremost short tip in profile."
+    ],
+    "earL": [
+      "Long lock before left ear",
+      "#53c1e3",
+      "Passes in front of the ear and turns out beside the jaw. The oblique view shows a longer tip behind it."
+    ],
+    "earR": [
+      "Long lock before right ear",
+      "#47bbcf",
+      "Splits into two tiers behind the cheek curl in profile. Frontal overlap estimated."
+    ],
+    "templeL": [
+      "Left temple",
+      "#dd81c9",
+      "Flows from left of the part over the ear to the tie. Separate from the floating outer line."
+    ],
+    "templeR": [
+      "Right temple",
+      "#cd7ec0",
+      "Wraps from the right silhouette behind the ear. Hidden in profile by the foreground fold."
+    ],
+    "flipL": [
+      "Floating left lock",
+      "#ffba51",
+      "Broad loop outside the left silhouette, distinct from fine flyaways. Turns outward in the oblique view."
+    ],
+    "flipR": [
+      "Floating right lock",
+      "#ffb64f",
+      "May correspond to the tip crossing the surface in profile and turning back."
+    ],
+    "crownL": [
+      "Left rear flow",
+      "#8aa8c7",
+      "Gathers at the tie on the left in front and right from behind. Rear wrap estimated."
+    ],
+    "crownR": [
+      "Right rear flow",
+      "#7db79a",
+      "Runs to the left tie in rear view. Check the crown-to-back curve in profile."
+    ],
+    "nape": [
+      "Inner nape hair",
+      "#8375b5",
+      "Dark plane inside the ties between ears and neck. Read the center split from behind."
+    ],
+    "tuft": [
+      "Crown tuft",
+      "#ef7554",
+      "Broad root and tapering arc. Tilt and side vary across drawings."
+    ],
+    "loose": [
+      "Fine flyaways",
+      "#f1538a",
+      "Separated from the silhouette by narrow gaps. Hidden joins uncertain."
+    ],
+    "tailL": [
+      "Left tied hair",
+      "#4bb9b6",
+      "Below the left ribbon in front. Check reversed tips against rear overlaps."
+    ],
+    "tailR": [
+      "Right tied hair",
+      "#87c45c",
+      "Right in front view. Separate forward tips from backward curls in profile."
+    ],
+    "curlL": [
+      "Foreground tuft at left tie",
+      "#a4dbea",
+      "Turns back from the tips toward the ribbon. Connection to the rear tuft unclear."
+    ],
+    "curlR": [
+      "Foreground tuft at right tie",
+      "#fad576",
+      "Tip covering the large outer tuft. Another tuft appears closer in rear view."
+    ],
+    "spike": [
+      "Fine center-right return",
+      "#16c6df",
+      "Fine foreground tip meeting the central diagonal edge. Upper join estimated."
+    ],
+    "rootShade": [
+      "Behind right forehead",
+      "#967b9d",
+      "Short triangle beside the center. Treat as a dark hairline surface. Avoid a separate horizontal lock across the forehead."
+    ],
+    "pinL": [
+      "Short return above left ear",
+      "#b796e4",
+      "Behind the cheek lock, tapering just before the left ear."
+    ],
+    "pinR": [
+      "Short return above right ear",
+      "#9989de",
+      "Turns back from outer hair just before the rim. Branch point unknown."
+    ]
+  },
+  "views": [
+    {
+      "id": "front",
+      "name": "Front",
+      "file": "reference/sheet.png",
+      "box": [62, 0, 504, 500],
+      "note": "Use the front as the primary view. Select the diagonal foreground lock, the rounded lower tip and the fine tips on either side in order. Side, rear and oblique views are guides with uncertain correspondences.",
+      "edges": {
+        "crest": "M334 40 C332 1 279 12 265 40 C286 -7 357 -10 347 39",
+        "leftRidge": "M330 60 Q309 37 283 50 C236 72 199 134 179 160 Q172 171 168 189",
+        "rightRidge": "M330 60 C380 27 444 98 463 181",
+        "leftOuter": "M334 40 C299 23 227 40 185 99 Q166 126 154 148 Q134 185 131 219",
+        "rightOuter": "M347 39 C413 33 479 117 496 188 Q501 204 503 220",
+        "leftTie": "M172 350 Q182 353 193 352 Q164 330 182 308",
+        "rightTie": "M476 351 L445 353 L445 349",
+        "leftArc": "M329 69 C311 54 289 63 269 90 C233 137 197 220 203 267",
+        "rightArc": "M339 70 C358 51 391 94 412 150 C425 176 436 207 433 265",
+        "leftCheek": "M203 267 C203 301 220 333 241 330 Q226 333 211 329",
+        "rightCheek": "M433 265 C433 293 420 330 399 333 Q412 334 426 328",
+        "sweepL": "M329 69 C311 77 298 98 289 120",
+        "upper": "M289 120 C286 164 304 201 343.5 217",
+        "sweepEnd": "M344 207 Q351 232 367 244 Q356 231 354 195",
+        "core": "M289 194 C292 226 308 261 332 265 Q318 261 305 232 Q321 261 355 263 Q340 253 343.5 217",
+        "sliverSide": "M289 120 Q285 133 280 148",
+        "sliverTip": "M280 148 C270 185 269 238 297 258 C282 247 285 220 289 194",
+        "leftEdge": "M203 267 Q221 242 237 207 Q234 236 242 246 Q238 223 255 189 Q264 166 280 148",
+        "rightEdge": "M355 95 Q369 109 378 138",
+        "leftLock": "M193 318 Q193 351 196 376",
+        "rightLock": "M426 328 Q428 392 412 413 Q402 425 388 419 Q401 427 413 425",
+        "deepL": "M213 359 Q219 362 226 360 Q235 378 248 387 Q231 389 217 383 Q214 372 213 359",
+        "deepR": "M425 359 Q420 362 415 359 Q404 379 391 388 Q410 391 423 384 Q425 372 425 359",
+        "fineL": "M154 148 Q95 210 116 241 L119 235 Q104 206 154 148",
+        "fineR": "M496 188 Q529 222 521 250 L518 243 Q523 221 496 188",
+        "tailLeft": "M154 363 C107 375 74 411 93 437 Q82 411 115 389 C88 431 94 477 138 477 Q109 473 117 440 Q129 486 177 484 Q165 481 160 475 Q185 487 203 471 Q193 475 184 468 Q204 465 214 438 Q220 453 202 467 Q232 455 217 420",
+        "_tieLeft": "M196 376 L180 365 L167 368",
+        "tailRight": "M475 363 C540 370 556 422 532 440 Q550 411 515 390 C539 427 530 475 492 477 Q514 471 515 441 Q507 484 455 484 Q465 482 469 477 Q448 485 431 468 Q444 475 451 467 Q422 461 423 429 Q411 448 426 463 Q407 453 417 424",
+        "_tieRight": "M445 369 L470 367",
+        "curlLeft": "M158 364 C129 397 157 464 196 457 Q207 455 213 432 C198 465 163 438 167 368",
+        "curlRight": "M479 366 C521 410 480 464 438 451 Q428 447 425 432 C437 456 474 442 470 367",
+        "~leftPart": "M330 60 Q332 64 329 69",
+        "~rightPart": "M330 60 Q336 64 339 70",
+        "~sweepR": "M339 70 Q349 78 355 95",
+        "~inner": "M289 120 Q284 163 289 194",
+        "spikeSide": "M354 195 Q358 167 358 128",
+        "spikeTop": "M358 128 Q357 108 355 95",
+        "~spike": "M344 207 C341 185 348 160 346 130",
+        "_spike": "M346 130 Q352 132 358 128",
+        "shadowSide": "M378 138 Q372 137 358 128",
+        "rightEdgeLower": "M378 138 C401 193 410 234 401 246 Q410 241 410 220 Q421 246 433 265",
+        "leftCheekMid": "M211 329 Q201 325 193 318",
+        "leftCheekEnd": "M193 318 Q188 314 182 308",
+        "rightCheekMid": "M426 328 Q435 322 443 313",
+        "rightCheekEnd": "M443 313 Q456 299 459 282",
+        "leftPin": "M163 253 Q148 317 179 338 Q160 321 171 266",
+        "rightPin": "M473 254 Q499 326 445 349",
+        "returnPoint": "M343.5 217 L344 207",
+        "leftInner": "M131 219 C99 257 85 322 135 325 C91 318 111 270 132 245",
+        "leftShell": "M128 272 Q126 300 136 317",
+        "leftFan": "M163 253 Q145 287 136 317",
+        "rightInner": "M503 220 Q512 230 518 243 L521 250 C533 281 522 313 496 319 Q532 303 510 266 Q507 260 504 257",
+        "rightShell": "M506 280 Q505 295 495 311",
+        "rightFan": "M473 254 Q492 293 495 311",
+        "rightRidgeLow": "M463 181 Q480 222 473 254",
+        "rightRidgeTip": "M473 254 Q468 271 459 282",
+        "rightPinEnd": "M445 349 Q480 330 459 282",
+        "leftRidgeLow": "M168 189 Q158 220 163 253",
+        "leftUnder": "M168 189 Q149 212 131 219",
+        "rightUnder": "M463 181 Q477 206 503 220",
+        "fineLow": "M119 268 Q118 279 127 287 L128 298 Q116 292 116 276 L119 268",
+        "leftFlow": "M132 245 Q149 221 168 189",
+        "rightFlow": "M504 257 Q481 222 463 181",
+        "leftFanEnd": "M136 317 Q131 339 172 350",
+        "rightFanEnd": "M495 311 L496 319 Q496 341 476 351",
+        "_leftBase": "M163 253 Q166 262 171 266",
+        "leftShield": "M132 245 Q129 258 128 272",
+        "rightShield": "M504 257 Q507 267 506 280",
+        "crestL": "M330 60 Q335 50 334 40",
+        "crestR": "M330 60 Q341 48 347 39",
+        "leftLockMid": "M196 376 Q199 401 210 414",
+        "leftLockEnd": "M217 420 Q239 435 255 419 C221 436 212 380 211 329",
+        "rightLockMid": "M417 424 Q446 415 445 369",
+        "rightLockEnd": "M445 369 Q445 348 443 313",
+        "leftJoin": "M210 414 L217 420",
+        "rightJoin": "M413 425 L417 424",
+        "cheekBase": "M182 308 Q172 293 171 266",
+        "_curlLeft": "M167 368 L158 364",
+        "_tailL": "M158 364 L154 363",
+        "_curlRight": "M470 367 L479 366",
+        "_tailR": "M479 366 L475 363"
+      },
+      "faces": {
+        "tailL": "tailLeft -leftJoin -leftLockMid _tieLeft -curlLeft _tailL",
+        "tailR": "tailRight rightLockMid _tieRight -curlRight _tailR",
+        "curlL": "curlLeft _curlLeft",
+        "curlR": "curlRight _curlRight",
+        "nape": [
+          "deepL",
+          "deepR"
+        ],
+        "templeL": [
+          "crestL leftOuter -leftUnder -leftRidge",
+          "leftShield leftShell -leftFan -leftRidgeLow -leftFlow",
+          "leftFan leftFanEnd leftTie cheekBase -leftPin"
+        ],
+        "templeR": [
+          "crestR rightOuter -rightUnder -rightRidge",
+          "rightShield rightShell -rightFan -rightRidgeLow -rightFlow",
+          "rightFan rightFanEnd rightTie -rightPin"
+        ],
+        "loose": [
+          "fineL",
+          "fineR",
+          "fineLow"
+        ],
+        "flipL": "leftInner leftFlow leftUnder",
+        "flipR": "rightInner rightFlow rightUnder",
+        "earL": "leftLock leftLockMid leftJoin leftLockEnd leftCheekMid",
+        "earR": "rightLock rightJoin rightLockMid rightLockEnd -rightCheekMid",
+        "cheekL": "~leftPart leftArc leftCheek leftCheekMid leftCheekEnd cheekBase -_leftBase -leftRidgeLow -leftRidge",
+        "cheekR": "~rightPart rightArc rightCheek rightCheekMid rightCheekEnd -rightRidgeTip -rightRidgeLow -rightRidge",
+        "wingL": "leftArc leftEdge -sliverSide -sweepL",
+        "wingR": "~sweepR rightEdge rightEdgeLower -rightArc",
+        "sliver": "sliverSide sliverTip -~inner",
+        "coreTip": "upper -core -~inner",
+        "sweep": "-~leftPart ~rightPart ~sweepR -spikeTop -_spike -~spike -returnPoint -upper -sweepL",
+        "tuft": "crestL crest -crestR",
+        "rootShade": "rightEdge shadowSide spikeTop",
+        "spike": "sweepEnd spikeSide -_spike -~spike",
+        "pinL": "leftPin -_leftBase",
+        "pinR": "rightPin rightPinEnd -rightRidgeTip"
+      },
+      "masks": [
+        "M114 372 Q111 359 119 336 Q122 322 152 350 Q161 344 165 354 Q178 348 194 353 L195 382 Q185 399 162 368 Q155 368 151 364 Q123 381 114 372 Z",
+        "M445 358 Q458 350 469 355 Q476 347 484 351 Q509 326 516 339 Q523 362 519 375 Q516 379 485 367 Q479 371 474 370 Q454 407 445 375 Z"
+      ],
+      "detail": [
+        "M248 122 Q294 54 326 69",
+        "M317 83 C297 120 304 184 338 213",
+        "M349 136 Q350 174 353 190",
+        "M299 211 Q302 228 308 235",
+        "M322 215 Q327 241 345 259",
+        "M359 118 Q370 126 376 137",
+        "M247 173 Q239 189 237 207",
+        "M220 187 Q211 208 205 251",
+        "M187 244 Q194 304 227 327",
+        "M458 199 Q477 298 412 332",
+        "M476 277 Q487 318 466 342",
+        "M200 331 Q203 401 232 419",
+        "M436 325 Q437 395 419 415",
+        "M119 402 Q129 374 148 370",
+        "M137 433 Q152 458 179 464",
+        "M493 431 Q477 463 455 470"
+      ],
+      "hidden": [
+        "M290 119 Q285 93 327 71",
+        "M343 217 Q353 185 347 154",
+        "M194 322 Q192 302 184 281",
+        "M426 328 Q433 302 444 286",
+        "M153 364 L166 357 L185 364",
+        "M446 366 L468 360 L475 363",
+        "M217 420 Q205 399 196 376",
+        "M417 424 Q427 384 445 369"
+      ],
+      "samples": {
+        "sweepL": [328, 71, 310, 85, 299, 99, 290, 119],
+        "upper": [289, 132, 290, 150, 296, 169, 308, 190, 325, 207, 344, 217],
+        "sweepEnd": [352, 226, 365, 243, 355, 202],
+        "core": [289, 194, 306, 236, 333, 259, 354, 263],
+        "sliverTip": [281, 148, 275, 174, 274, 197, 279, 229, 294, 257],
+        "leftArc": [320, 65, 289, 70, 269, 90, 255, 110, 238, 140, 221, 180, 209, 220, 203, 260],
+        "rightArc": [340, 70, 363, 70, 381, 90, 398, 120, 416, 160, 430, 200, 433, 260],
+        "leftCheek": [203, 267, 207, 292, 220, 318, 239, 330, 211, 329],
+        "rightCheek": [433, 265, 430, 290, 420, 316, 401, 333, 426, 328],
+        "spikeSide": [354, 195, 357, 173, 358, 145, 358, 128],
+        "leftEdge": [204, 266, 220, 240, 237, 207, 242, 246, 251, 200, 264, 170, 280, 148],
+        "rightEdgeLower": [378, 138, 390, 170, 399, 200, 404, 230, 401, 245, 410, 220, 424, 250, 433, 265],
+        "rightRidgeTip": [473, 254, 468, 270, 459, 282],
+        "leftLock": [193, 318, 194, 350, 195, 376],
+        "rightLockEnd": [445, 369, 443, 330, 443, 313],
+        "crest": [265, 40, 300, 6, 320, 4, 345, 20],
+        "leftRidge": [315, 50, 283, 50, 265, 60, 245, 75, 222, 100, 208, 120, 179, 160],
+        "rightRidge": [343, 55, 375, 55, 398, 70, 418, 90, 439, 120, 454, 150, 462, 170]
+      },
+      "sampleSource": "Edges traced from the front part and tips, checked against tonal valleys and magnified contours. Excludes brow and lash lines, shadow edges and estimated joins.",
+      "fadeFrom": {
+        "spike": [
+          "sweep",
+          152,
+          229
+        ]
+      }
+    },
+    {
+      "id": "side",
+      "name": "Profile (guide)",
+      "file": "reference/sheet.png",
+      "box": [710, 0, 494, 510],
+      "note": "Track the nose-side tip lifting off the forehead, short cheek tip and two tiers in front of the ear separately. The horizontal lock behind the ear overlaps the temple. This is the right side in front view.",
+      "edges": {
+        "crest": "M891 43 C886 8 811 16 808 64 C804 14 889 -18 896 41 Q893 42 891 43",
+        "top": "M884 46 Q906 35 916 36",
+        "round": "M916 36 C1020 8 1110 54 1150 177 Q1185 307 1121 333",
+        "ridge": "M916 36 C976 49 1009 212 1073 280 Q1096 321 1077 348",
+        "_out": "M1121 333 L1077 348",
+        "outer": "M884 46 C946 88 962 274 1032 226",
+        "flip": "M1032 226 Q1008 272 949 228",
+        "topLock": "M884 46 Q868 39 860 56 L864 60",
+        "cheekEdge": "M864 60 C896 121 904 239 896 283",
+        "cheekTip": "M896 283 Q889 330 860 332 C903 341 942 258 923 150",
+        "earEnd": "M949 228 C962 268 977 321 943 344 Q957 327 951 290 Q944 354 906 375 Q875 384 864 361 Q878 382 905 354",
+        "earStart": "M905 354 Q910 324 908 307",
+        "longTip": "M939 344 C943 399 908 438 870 423 Q919 432 906 375",
+        "_backJoin": "M906 375 Q931 364 939 344",
+        "earLine": "M949 228 Q960 263 960 283 Q982 251 999 282 Q1013 321 968 344",
+        "slope": "M968 344 Q981 363 1034 363",
+        "_band": "M1034 363 L1077 348",
+        "root": "M860 56 C832 61 786 95 771 157 Q738 221 771 250 Q786 265 802 261",
+        "nose": "M860 56 Q849 72 841 106",
+        "front": "M841 106 Q826 131 820 153 C806 189 804 225 819 245 Q810 242 804 224 Q810 245 825 251 Q814 253 802 245",
+        "inlet": "M802 245 Q808 254 802 261",
+        "slit": "M802 245 Q765 213 783 152",
+        "wing": "M841 106 C833 160 835 215 861 238 Q849 216 849 193 Q863 246 899 261",
+        "high": "M899 261 Q900 144 864 60",
+        "_gap": "M864 60 L860 56",
+        "dark": "M967 343 L966 354 Q982 398 1031 385 L1034 363 Q988 364 967 343",
+        "other": "M846 402 Q842 434 867 440 Q848 431 865 400 Q856 402 846 402",
+        "fly": "M857 56 C784 80 719 182 746 212 L748 199 C735 167 798 83 857 56",
+        "strand": "M1153 189 Q1204 289 1152 304 L1155 296 Q1194 281 1153 189",
+        "backFly": "M1157 239 Q1154 308 1129 322 L1130 327 Q1165 305 1157 239",
+        "sliverEnd": "M784 131 C745 194 742 268 773 268 Q717 268 769 156 Q778 139 784 131",
+        "tail": "M1034 366 C1007 397 993 442 1014 458 Q1007 435 1019 416 Q1008 446 1041 468 Q1049 484 1064 491 Q1054 496 1042 489 Q1065 514 1109 486 Q1141 482 1140 454 Q1198 433 1122 374 Q1109 364 1090 361",
+        "_root": "M1090 361 L1034 366",
+        "end": "M1064 363 C1042 410 1032 470 1006 447 Q1020 484 1067 461 Q1098 445 1100 401 Q1093 466 1056 493 Q1085 503 1109 461 C1123 413 1096 371 1083 360",
+        "_root2": "M1083 360 L1064 363",
+        "napeGap": "M802 261 L802 245 Q783 239 774 201 Q770 254 802 261",
+        "~growth": "M884 46 Q914 88 923 150",
+        "~seam": "M908 307 Q941 262 923 150",
+        "~middle": "M783 152 Q806 82 860 56",
+        "~divide": "M923 150 Q936 187 949 228"
+      },
+      "faces": {
+        "tailR": "tail _root",
+        "curlR": "end _root2",
+        "loose": [
+          "fly",
+          "strand",
+          "backFly"
+        ],
+        "nape": [
+          "dark",
+          "napeGap"
+        ],
+        "earL": "other",
+        "crownR": "round _out -ridge",
+        "templeR": "top ridge -_band -slope -earLine -flip -outer",
+        "flipR": "outer flip -~divide -~growth",
+        "coreTip": "root -inlet slit ~middle",
+        "sweep": "nose front slit ~middle",
+        "sliver": "sliverEnd",
+        "wingR": "wing high _gap nose",
+        "earR": [
+          "~divide earEnd earStart ~seam",
+          "longTip _backJoin"
+        ],
+        "cheekR": "topLock cheekEdge cheekTip -~growth",
+        "tuft": "crest"
+      },
+      "masks": [
+        "M1016 328 Q1041 329 1062 341 Q1070 335 1080 340 Q1125 300 1130 323 Q1136 346 1127 369 Q1116 376 1085 359 L1066 363 Q1036 384 1024 383 Q1004 358 1016 328 Z",
+        "M1147 441 Q1166 432 1137 390 Q1181 433 1147 441 Z"
+      ],
+      "detail": [
+        "M1053 70 Q1175 184 1094 328",
+        "M1115 151 Q1159 261 1090 324",
+        "M984 120 Q1012 211 1065 264",
+        "M990 247 Q1027 294 1071 302",
+        "M960 251 Q979 265 995 266",
+        "M858 68 Q844 144 876 222",
+        "M866 159 Q877 204 898 230",
+        "M1047 383 Q1017 430 1033 451",
+        "M1109 374 Q1149 411 1127 455"
+      ],
+      "hidden": [
+        "M906 375 Q910 331 924 287",
+        "M999 286 Q1022 343 1072 349",
+        "M966 354 Q948 336 951 308",
+        "M1072 358 Q1020 378 1013 412"
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Rear (guide)",
+      "file": "reference/sheet.png",
+      "box": [78, 630, 476, 506],
+      "note": "Screen left corresponds to front right. Separate crown-to-tie flow, temple wrap and center nape. Ribbon interiors remain unpainted.",
+      "edges": {
+        "crest": "M320 684 C292 647 362 629 385 674 C369 608 267 636 309 676 Q315 678 320 684",
+        "topL": "M320 684 C358 647 444 699 477 808 Q534 936 451 987",
+        "topR": "M320 684 C278 647 182 718 154 824 Q114 939 183 987",
+        "arcL": "M320 684 C383 681 435 844 402 931",
+        "arcR": "M320 684 C260 692 212 837 227 931",
+        "joinL": "M402 931 Q418 956 424 989",
+        "joinR": "M227 931 Q213 960 210 989",
+        "_left": "M451 987 L424 989",
+        "_right": "M183 987 L210 989",
+        "center": "M320 684 Q325 749 319 825",
+        "bottom": "M210 989 Q233 1013 263 1030 Q275 1035 287 1041 L287 1055 Q316 1037 320 1023 Q325 1036 351 1055 L348 1042 Q387 1020 424 989",
+        "rollL": "M456 769 C477 836 542 908 493 949 Q478 959 460 958 Q496 973 512 947 C533 904 484 821 456 769",
+        "rollR": "M183 775 C151 827 123 925 167 950 Q181 961 198 955 Q167 969 143 954 C94 921 133 847 183 775",
+        "wL": "M452 747 Q511 819 503 870 L508 879 Q529 835 452 747",
+        "wR": "M201 735 Q123 825 128 873 L125 881 Q106 841 201 735",
+        "tailR": "M178 998 C92 1017 91 1075 112 1082 Q99 1069 127 1037 Q88 1111 158 1121 Q144 1117 139 1100 Q151 1128 195 1125 L182 1118 Q225 1122 232 1092 C248 1068 230 1030 212 1004",
+        "tailL": "M444 999 C538 1020 537 1085 515 1090 Q535 1070 503 1039 Q546 1110 475 1122 Q496 1118 498 1098 Q482 1126 440 1124 L456 1118 Q419 1126 403 1102 C373 1085 392 1045 408 1008",
+        "_baseR": "M212 1004 L178 998",
+        "_baseL": "M408 1008 L444 999",
+        "innerR": "M194 1005 C172 1035 180 1103 211 1107 Q227 1102 232 1092 Q218 1109 207 1066 Q222 1081 225 1097 Q225 1044 194 1005",
+        "innerL": "M434 1006 C474 1030 452 1118 421 1112 Q405 1108 404 1098 Q421 1102 428 1069 Q414 1088 402 1100 Q400 1057 434 1006",
+        "~fanL": "M319 825 Q326 918 424 989",
+        "~fanR": "M319 825 Q301 923 210 989"
+      },
+      "faces": {
+        "tailR": "tailR _baseR",
+        "tailL": "tailL _baseL",
+        "curlR": "innerR",
+        "curlL": "innerL",
+        "nape": "-~fanR ~fanL -bottom",
+        "crownL": "center ~fanL -joinL -arcL",
+        "crownR": "center ~fanR -joinR -arcR",
+        "templeL": "topL _left -joinL -arcL",
+        "templeR": "topR _right -joinR -arcR",
+        "flipL": "rollL",
+        "flipR": "rollR",
+        "loose": [
+          "wL",
+          "wR"
+        ],
+        "tuft": "crest"
+      },
+      "detail": [
+        "M229 942 Q236 819 273 742",
+        "M276 879 Q251 929 217 966",
+        "M372 835 Q383 901 405 936",
+        "M185 811 C169 908 221 934 211 971",
+        "M163 849 Q163 929 193 965",
+        "M439 794 Q470 875 427 951",
+        "M472 850 Q458 939 434 967",
+        "M242 987 Q298 978 317 907",
+        "M247 1008 Q301 1017 318 966",
+        "M320 902 Q329 972 384 980",
+        "M323 970 Q333 1026 383 1010",
+        "M158 1021 Q119 1087 167 1117",
+        "M473 1032 Q501 1080 460 1114",
+        "M342 698 Q360 697 379 740"
+      ],
+      "masks": [
+        "M137 999 Q136 966 145 966 Q160 965 184 985 Q194 986 200 989 Q241 968 249 984 Q254 1000 233 1033 Q217 1032 196 1008 L178 1004 Q135 1025 137 999 Z",
+        "M383 981 Q402 972 430 989 Q441 982 449 986 Q483 956 489 977 Q497 999 488 1015 Q479 1017 449 1006 L431 1011 Q405 1037 395 1034 Q377 993 383 981 Z"
+      ],
+      "hidden": [
+        "M202 965 Q181 999 194 1010",
+        "M424 980 Q436 995 437 1014",
+        "M322 823 Q316 883 320 938"
+      ]
+    },
+    {
+      "id": "angle",
+      "name": "Oblique (guide)",
+      "file": "reference/sheet.png",
+      "box": [686, 628, 492, 508],
+      "note": "An extra long tip appears before the ear. Use this view only for lateral turns and ear exposure. Keep the tip count and order from the front.",
+      "edges": {
+        "crest": "M1002 688 C1018 642 959 630 940 662 C959 613 1050 635 1002 688",
+        "topL": "M1002 688 C951 648 799 751 777 879",
+        "topR": "M1002 688 Q1021 667 1062 705",
+        "outerL": "M1002 688 C945 632 793 675 751 842 C727 925 755 959 796 979",
+        "outerR": "M1062 705 Q1123 748 1145 873 Q1148 925 1104 967",
+        "arcL": "M1008 699 C969 666 889 804 898 893",
+        "arcR": "M1021 699 C1057 685 1117 805 1104 906",
+        "_arcR": "M1002 688 Q1014 690 1021 699",
+        "sweepL": "M1008 699 Q989 712 986 748",
+        "upper": "M986 748 Q989 812 1049 842",
+        "edge": "M1049 842 Q1051 832 1050 820 Q1054 854 1048 874 Q1072 824 1046 730",
+        "end": "M995 818 Q997 875 1030 890 Q1017 881 1011 852 Q1021 883 1046 888 Q1037 876 1049 842",
+        "l": "M986 748 L979 775",
+        "tip": "M979 775 Q970 853 1000 884 Q992 865 995 818",
+        "leftEye": "M898 893 Q927 876 944 842 Q942 855 945 865 Q951 830 979 775",
+        "rightEye": "M1046 730 Q1089 789 1085 871 Q1095 860 1093 847 Q1100 866 1104 906",
+        "cheekL": "M898 893 Q900 961 943 956 C900 970 855 917 862 839",
+        "cheekR": "M1104 906 Q1091 959 1073 955 Q1116 968 1134 877",
+        "coverR": "M1134 877 Q1128 760 1062 705",
+        "roll": "M777 879 Q806 910 862 839",
+        "behind": "M777 879 C754 931 783 961 796 979",
+        "ear": "M850 846 C844 906 856 936 875 946 Q862 926 864 897 Q877 1028 942 997 Q896 1014 898 942 Q859 907 862 839",
+        "_ear": "M862 839 L850 846",
+        "long": "M871 969 C870 1047 922 1068 939 1052 Q910 1070 895 995",
+        "_long": "M895 995 L871 969",
+        "other": "M1089 953 Q1101 1044 1052 1061 Q1115 1080 1107 941 Q1099 949 1089 953",
+        "deep": "M804 978 Q835 962 874 989 L880 1027 Q841 1031 804 978",
+        "far": "M1092 968 Q1085 1034 1053 1055 L1034 1052 Q1044 1031 1068 1010 Q1084 990 1092 968",
+        "flip": "M960 684 C885 700 842 900 770 862 C779 902 850 891 870 817 Q917 705 960 684",
+        "fly": "M789 756 C741 827 702 865 728 907 L730 896 Q710 870 789 756",
+        "fly2": "M1099 749 Q1154 808 1145 848 L1150 853 Q1164 818 1099 749",
+        "strand": "M781 800 C760 844 655 968 805 979 C698 951 752 918 781 800",
+        "strandR": "M1114 770 Q1196 939 1135 944 Q1202 943 1114 770",
+        "little": "M1137 897 Q1149 971 1109 978 Q1159 976 1137 897",
+        "tail": "M792 993 C729 998 686 1040 713 1076 Q703 1042 745 1022 Q679 1097 750 1110 Q765 1125 778 1124 Q764 1118 764 1103 Q774 1125 795 1121 L785 1116 Q819 1120 842 1092 Q877 1071 840 1000",
+        "_tie": "M840 1000 L792 993",
+        "curl": "M793 994 C758 1036 796 1118 846 1083 Q799 1091 806 997",
+        "_curl": "M806 997 L793 994",
+        "tailR": "M1067 1013 Q1009 1053 1025 1098 Q1021 1074 1037 1055 Q1015 1129 1098 1119 Q1137 1117 1124 1044 Q1151 1071 1137 1095 Q1171 1058 1105 1016",
+        "_tieR": "M1105 1016 L1067 1013",
+        "curlR": "M1098 1027 Q1098 1097 1044 1080 Q1083 1109 1103 1063 Q1108 1047 1098 1027",
+        "_close": "M1104 967 L1134 877",
+        "~inside": "M986 748 Q996 784 995 818",
+        "~sweepR": "M1021 699 Q1038 712 1046 730",
+        "~seal": "M1002 688 Q1007 695 1008 699",
+        "~part": "M1008 699 Q1014 703 1021 699",
+        "~neck": "M796 979 Q836 952 856 897 Q853 870 862 839",
+        "~coverL": "M862 839 Q888 753 959 684 Q991 673 1002 688",
+        "nape": "M827 947 Q830 911 866 923 L855 866 Q827 904 827 947"
+      },
+      "faces": {
+        "tailL": "tail _tie",
+        "curlL": "curl _curl",
+        "tailR": "tailR _tieR",
+        "curlR": "curlR",
+        "nape": [
+          "deep",
+          "far",
+          "nape"
+        ],
+        "crownL": "outerL -behind -topL",
+        "templeL": [
+          "behind ~neck -roll",
+          "topL roll ~coverL"
+        ],
+        "templeR": "outerR _close coverR",
+        "wingL": "arcL leftEye -l -sweepL",
+        "wingR": "~sweepR rightEye -arcR",
+        "sliver": "l tip -~inside",
+        "coreTip": "~inside end -upper",
+        "sweep": "~part ~sweepR -edge -upper -sweepL",
+        "cheekL": "~seal arcL cheekL ~coverL",
+        "cheekR": "_arcR arcR cheekR coverR -topR",
+        "earL": [
+          "ear _ear",
+          "long _long"
+        ],
+        "earR": "other",
+        "flipL": "flip",
+        "flipR": "strandR",
+        "loose": [
+          "fly",
+          "fly2",
+          "little",
+          "strand"
+        ],
+        "tuft": "crest"
+      },
+      "masks": [
+        "M742 1000 Q743 952 755 959 Q783 963 791 976 L805 977 Q843 958 845 981 Q844 1005 828 1020 Q802 1010 797 996 L785 995 Q751 1010 742 1000 Z",
+        "M1067 1009 Q1080 996 1091 998 L1091 1016 Q1079 1023 1067 1009 Z",
+        "M1109 991 Q1121 987 1122 1024 L1104 1018 Z",
+        "M850 918 Q876 925 871 988 Q827 980 826 947 Q830 916 850 918 Z",
+        "M1054 1014 Q1082 991 1091 995 Q1089 1017 1081 1020 L1054 1014 Z"
+      ],
+      "detail": [
+        "M929 754 Q906 808 903 863",
+        "M995 722 Q978 783 939 830",
+        "M1009 714 Q992 793 1042 838",
+        "M1064 747 Q1081 775 1083 790",
+        "M781 919 Q775 959 800 975",
+        "M747 1037 Q723 1093 771 1116",
+        "M1121 1027 Q1133 1096 1092 1117"
+      ],
+      "hidden": [
+        "M1039 841 Q1043 808 1035 779",
+        "M892 959 Q882 905 861 877",
+        "M789 965 Q794 992 798 1007"
+      ]
+    }
+  ]
+}

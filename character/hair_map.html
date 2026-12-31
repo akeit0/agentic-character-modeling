@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading hair locks</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f7fa;color:#28293c;margin:auto;max-width:1600px;font:14px/1.55 system-ui,"Yu Gothic UI",sans-serif;padding:18px 3vw 12px}
+header,nav,.row,.tools,.pair,.zoom{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header,.row{justify-content:space-between}
+h1{font-size:20px;margin:0}strong{color:#635086;letter-spacing:.15em;font-size:15px;margin-right:15px}button,a{font:inherit;background:white;color:#494364;border:1px solid #dfdfe8;cursor:pointer;border-radius:8px;padding:7px 13px;text-decoration:none}
+button:hover,a:hover{background:#eeeaf7}button[aria-pressed=true]{background:#483866;color:white;border-color:#483866}
+main{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:18px;margin-top:16px}article,aside{background:white;border:1px solid #e5e4ed;border-radius:14px;overflow:hidden}
+aside{padding:18px}article{display:flex;flex-direction:column}#stage{flex:1 0 auto;min-height:480px;display:flex;align-items:stretch;overflow:hidden;position:relative;background:#f2effa;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+#stage svg{width:100%;height:100%;position:absolute;inset:0;user-select:none}#stage #colors g{cursor:pointer}#lines,#hidden,#uncertain,#detail{pointer-events:none}
+.tools{padding:12px;justify-content:space-between}.zoom button{padding:4px 10px}.zoom span{font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
+article footer{padding:10px 15px;color:#646078;font-size:13px}h2{font-size:15px;margin:0 0 9px}input{accent-color:#70549c;vertical-align:middle}input[type=range]{width:100%;margin:8px 0 10px}
+label{cursor:pointer}#key{display:grid;grid-template-columns:1fr 1fr;gap:5px}#key button{font-size:13px;text-align:left;padding:6px 3px;border-color:transparent;display:flex;align-items:center;gap:6px}
+#key i{height:13px;width:13px;border-radius:4px;display:block;flex:none;border:1px solid #0001}#key button[aria-pressed=true]{color:#372c50;background:#f0ebfa;border-color:#8f78ab}
+hr{border:0;border-top:1px solid #e7e3ed;margin:15px 0}.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px 2px;font-size:13px}
+.toggles i{display:inline-block;width:14px;border-top:2px solid #272044;margin:0 5px 4px 1px}
+p{margin:5px 0}#note{font-size:13px;color:#574e6b;min-height:64px}#hold{touch-action:none;user-select:none}
+#bottom{font-size:12px;color:#626076;margin:10px 2px}#stage{height:calc(100vh - 205px)}
+@media(max-width:980px){header{gap:12px}main{grid-template-columns:auto}#stage{min-height:48vh;height:59vh}#key{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}aside{padding:13px}}
+</style>
+<header><h1><strong id="name"></strong>Hair in the drawing</h1><nav id="views"></nav></header>
+<main><article><div class="tools"><div class="pair" id="modes"></div><div class="zoom"><button id="minus">−</button><span id="scale"></span><button id="plus">+</button><button id="fit">Overview</button></div></div>
+<div id="stage"></div>
+<footer class="row"><button id="hold">Hold for original</button><span>Scroll to zoom · Drag to pan</span><a id="save" download>Save lines and colours as SVG</a></footer>
+</article><aside>
+<div class="row"><label for="opacity">Colour opacity</label><output id="value"></output></div><input id="opacity" type="range" min="0" max="100" value="48">
+<div class="toggles">
+<label><input id="border" type="checkbox" checked><i></i>Contours and borders</label>
+<label><input id="grain" type="checkbox" checked><i style="border-color:#857697;border-width:1px"></i>Internal lines</label>
+<label><input id="weak" type="checkbox" checked><i style="border-top:dashed 2px #ae481d"></i>Inferred edges</label>
+<label><input id="under" type="checkbox"><i style="border-top:dashed 2px #cc3b2a"></i>Hidden continuations</label>
+<label><input id="sample" type="checkbox"><i style="border-color:#b70049"></i>Landmarks</label>
+</div>
+<hr><div class="row"><h2>Follow a lock</h2><button id="all" style="font-size:12px;padding:3px 9px">Clear selection</button></div><div id="key"></div>
+<hr><h2 id="label"></h2><p id="note"></p>
+</aside></main><p id="bottom">Left and right follow the front drawing. Colours group visible areas. Their connections across angles and the number of physical locks remain estimates.</p>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+const modes=['Drawing','Line art','Overlay','Colour map'];
+let mode=2,selected='',view,box,zoom=1,drag=null,peek=false;
+$('name').textContent=data.title.toUpperCase();document.title=data.title+' · Hair map';
+function btn(parent,label,fn){
+  const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).append(b);return b;
+}
+function mark(id,idx){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))}
+data.views.forEach(v=>btn('views',v.name,()=>location.hash=v.id));
+modes.forEach((m,i)=>btn('modes',m,()=>{mode=i;paint()}));
+function pick(k){selected=selected===k?'':k;if(!mode)mode=2;paint()}
+function loadView(){
+  drag=null;
+  view=data.views.find(v=>v.id===location.hash.slice(1))||data.views[0];
+  mark('views',data.views.indexOf(view));$('stage').innerHTML=view.svg;
+  const svg=$('stage').firstChild,img=document.createElementNS(svg.namespaceURI,'image'),[w,h,url]=data.images[view.file];
+  img.id='source';img.setAttribute('width',w);img.setAttribute('height',h);img.setAttribute('href',url);svg.prepend(img);
+  $('key').replaceChildren();
+  for(const [k,[label,color]] of Object.entries(data.groups)){
+    if(!$(k))continue;
+    const b=btn('key',label,()=>pick(k));b.dataset.k=k;
+    const chip=document.createElement('i');chip.style.background=color;b.prepend(chip);
+  }
+  if(!$(selected))selected='';
+  fit();paint();
+}
+function paint(){
+  const m=peek?0:mode;mark('modes',m);
+  $('source').style.visibility=m===3?'hidden':'visible';
+  $('stage').style.background=m===3?'#fcfbfe':'#f1eef8';
+  const alpha=m===3?1:m===2?$('opacity').value/100:0;
+  $('colors').style.opacity=alpha;$('save').style.visibility=m===0?'hidden':'visible';$('value').textContent=Math.round(alpha*100)+'%';
+  for(const [a,b] of [['border','lines'],['grain','detail'],['under','hidden'],['weak','uncertain'],['sample','points']]){
+    $(b).style.display=m&&$(a).checked?'inline':'none';
+    $(a).disabled=!$(b).childElementCount;$(a).parentElement.hidden=$(a).disabled;
+  }
+  for(const b of $('key').children){
+    const k=b.dataset.k;b.setAttribute('aria-pressed',k===selected);
+    $(k).style.opacity=selected&&selected!==k?0.15:1;
+  }
+  for(const stop of document.querySelectorAll('stop[data-from]')){
+    const parent=$(stop.dataset.from), child=$(stop.parentNode.id.slice(5));
+    child.style.opacity=1;
+    stop.style.stopOpacity=parent.style.opacity;
+    stop.nextElementSibling.style.stopOpacity=selected&&selected!==child.id ? 0.15 : 1;
+  }
+  for(const p of document.querySelectorAll('[data-regions]')){
+    const related=p.dataset.regions.split(' ').includes(selected);
+    p.style.opacity=selected&&!related?0.15:1;
+    p.style.strokeWidth=related?view.box[2]/340:'';
+  }
+  $('label').textContent=selected?data.groups[selected][0]:view.name+' observations';
+  $('note').textContent=($('sample').checked&&view.evidence)?view.evidence:(selected?data.groups[selected][2]:view.note);
+}
+function place(){const svg=$('stage').firstChild;svg.setAttribute('viewBox',box.join(' '));$('scale').textContent=Math.round(zoom*100)+'%'}
+function fit(){box=[...view.box];zoom=1;place()}
+function change(z,px=.5,py=.5){
+  z=Math.min(10,Math.max(1,z));if(z===1)return fit();
+  const [x,y,w,h]=box,d=zoom/z;box=[x+w*(1-d)*px,y+h*(1-d)*py,w*d,h*d];zoom=z;place();
+}
+function loc(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform($('stage').firstChild.getScreenCTM().inverse())}
+$('stage').onwheel=e=>{e.preventDefault();const p=loc(e);change(zoom*Math.exp(-e.deltaY*.0015),(p.x-box[0])/box[2],(p.y-box[1])/box[3])};
+$('stage').onpointerdown=e=>{if(e.button)return;drag=[e.clientX,e.clientY,...box,e.target.closest('#colors g')?.id];$('stage').setPointerCapture(e.pointerId)};
+$('stage').onpointermove=e=>{if(!drag)return;const [x,y,bx,by]=drag,scale=$('stage').firstChild.getScreenCTM().a;box[0]=bx+(x-e.clientX)/scale;box[1]=by+(y-e.clientY)/scale;place()};
+$('stage').onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4)pick(drag[6]||'');drag=null};
+$('stage').onpointercancel=()=>drag=null;
+$('fit').onclick=fit;$('minus').onclick=()=>change(zoom/1.4);$('plus').onclick=()=>change(zoom*1.4);
+$('all').onclick=()=>pick('');
+$('opacity').oninput=()=>{mode=2;paint()};
+for(const id of ['border','grain','weak','under','sample'])$(id).onchange=()=>{if(!mode)mode=1;paint()};
+$('hold').onpointerdown=e=>{$('hold').setPointerCapture(e.pointerId);peek=true;paint()};
+$('hold').onlostpointercapture=()=>{peek=false;paint()};
+$('save').onclick=()=>{
+  const svg=$('stage').firstChild.cloneNode(true);
+  svg.querySelector('image').remove();svg.setAttribute('viewBox',view.box.join(' '));
+  $('save').download=view.id+'.svg';
+  if($('save').href) URL.revokeObjectURL($('save').href);
+  $('save').href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+};
+onhashchange=loadView;loadView();
+</script></html>

@@ -1,0 +1,428 @@
+{
+  "id": "botan",
+  "sourceSHA256": "7b12877d575ea4ac96712a7b815407de5faaa86600526b5ff92dfdb01bf9c321",
+  "meshes": {
+    "Skin": {
+      "source": 4198,
+      "triangles": 4198,
+      "vertices": 2257,
+      "islands": 1,
+      "boundary": 320,
+      "euler": -2
+    },
+    "Kohl": {
+      "source": 1150,
+      "triangles": 1150,
+      "vertices": 743,
+      "islands": 2,
+      "boundary": 336,
+      "euler": 0
+    },
+    "Lashes": {
+      "source": 1250,
+      "triangles": 1250,
+      "vertices": 685,
+      "islands": 30,
+      "boundary": 0,
+      "euler": 60
+    },
+    "IrisL": {
+      "source": 214,
+      "triangles": 214,
+      "vertices": 124,
+      "islands": 1,
+      "boundary": 32,
+      "euler": 1
+    },
+    "IrisR": {
+      "source": 214,
+      "triangles": 214,
+      "vertices": 123,
+      "islands": 1,
+      "boundary": 30,
+      "euler": 1
+    },
+    "OverhangL": {
+      "source": 115,
+      "triangles": 115,
+      "vertices": 78,
+      "islands": 1,
+      "boundary": 39,
+      "euler": 1
+    },
+    "OverhangR": {
+      "source": 115,
+      "triangles": 115,
+      "vertices": 78,
+      "islands": 1,
+      "boundary": 39,
+      "euler": 1
+    },
+    "Sclera": {
+      "source": 504,
+      "triangles": 504,
+      "vertices": 308,
+      "islands": 2,
+      "boundary": 108,
+      "euler": 2
+    },
+    "Brows": {
+      "source": 159,
+      "triangles": 159,
+      "vertices": 129,
+      "islands": 2,
+      "boundary": 95,
+      "euler": 2
+    },
+    "Return": {
+      "source": 218,
+      "triangles": 218,
+      "vertices": 153,
+      "islands": 2,
+      "boundary": 84,
+      "euler": 2
+    },
+    "Contact": {
+      "source": 418,
+      "triangles": 418,
+      "vertices": 325,
+      "islands": 1,
+      "boundary": 232,
+      "euler": 0
+    },
+    "Oral": {
+      "source": 178,
+      "triangles": 178,
+      "vertices": 148,
+      "islands": 1,
+      "boundary": 116,
+      "euler": 1
+    },
+    "Teeth": {
+      "source": 288,
+      "triangles": 288,
+      "vertices": 190,
+      "islands": 2,
+      "boundary": 88,
+      "euler": 2
+    },
+    "Tongue": {
+      "source": 180,
+      "triangles": 180,
+      "vertices": 114,
+      "islands": 1,
+      "boundary": 46,
+      "euler": 1
+    },
+    "Ears": {
+      "source": 500,
+      "triangles": 500,
+      "vertices": 254,
+      "islands": 2,
+      "boundary": 0,
+      "euler": 4
+    },
+    "Undercoat": {
+      "source": 164,
+      "triangles": 164,
+      "vertices": 93,
+      "islands": 1,
+      "boundary": 20,
+      "euler": 1
+    },
+    "Sweep": {
+      "source": 986,
+      "triangles": 986,
+      "vertices": 563,
+      "islands": 2,
+      "boundary": 136,
+      "euler": 2
+    },
+    "Chignon": {
+      "source": 474,
+      "triangles": 474,
+      "vertices": 283,
+      "islands": 2,
+      "boundary": 88,
+      "euler": 2
+    },
+    "Knot": {
+      "source": 376,
+      "triangles": 376,
+      "vertices": 255,
+      "islands": 3,
+      "boundary": 128,
+      "euler": 3
+    },
+    "Curtains": {
+      "source": 326,
+      "triangles": 326,
+      "vertices": 239,
+      "islands": 4,
+      "boundary": 144,
+      "euler": 4
+    },
+    "Shell": {
+      "source": 400,
+      "triangles": 400,
+      "vertices": 319,
+      "islands": 8,
+      "boundary": 222,
+      "euler": 8
+    },
+    "Temples": {
+      "source": 1072,
+      "triangles": 1072,
+      "vertices": 797,
+      "islands": 22,
+      "boundary": 478,
+      "euler": 22
+    },
+    "Locks": {
+      "source": 258,
+      "triangles": 258,
+      "vertices": 199,
+      "islands": 4,
+      "boundary": 132,
+      "euler": 4
+    },
+    "Wisps": {
+      "source": 128,
+      "triangles": 128,
+      "vertices": 105,
+      "islands": 3,
+      "boundary": 76,
+      "euler": 3
+    },
+    "Twists": {
+      "source": 448,
+      "triangles": 448,
+      "vertices": 354,
+      "islands": 6,
+      "boundary": 248,
+      "euler": 6
+    },
+    "Runners": {
+      "source": 92,
+      "triangles": 92,
+      "vertices": 75,
+      "islands": 2,
+      "boundary": 54,
+      "euler": 2
+    },
+    "Petals": {
+      "source": 646,
+      "triangles": 646,
+      "vertices": 576,
+      "islands": 33,
+      "boundary": 440,
+      "euler": 33
+    },
+    "Sepals": {
+      "source": 168,
+      "triangles": 168,
+      "vertices": 154,
+      "islands": 10,
+      "boundary": 118,
+      "euler": 11
+    },
+    "Calyx": {
+      "source": 80,
+      "triangles": 80,
+      "vertices": 42,
+      "islands": 1,
+      "boundary": 0,
+      "euler": 2
+    },
+    "DanceL": {
+      "source": 280,
+      "triangles": 280,
+      "vertices": 180,
+      "islands": 24,
+      "boundary": 0,
+      "euler": 40
+    },
+    "DanceLThread": {
+      "source": 126,
+      "triangles": 126,
+      "vertices": 75,
+      "islands": 6,
+      "boundary": 0,
+      "euler": 12
+    },
+    "DanceR": {
+      "source": 170,
+      "triangles": 170,
+      "vertices": 101,
+      "islands": 11,
+      "boundary": 0,
+      "euler": 16
+    },
+    "DanceRThread": {
+      "source": 126,
+      "triangles": 126,
+      "vertices": 75,
+      "islands": 6,
+      "boundary": 0,
+      "euler": 12
+    },
+    "RubyL": {
+      "source": 198,
+      "triangles": 198,
+      "vertices": 135,
+      "islands": 19,
+      "boundary": 0,
+      "euler": 36
+    },
+    "RubyLThread": {
+      "source": 96,
+      "triangles": 96,
+      "vertices": 58,
+      "islands": 5,
+      "boundary": 0,
+      "euler": 10
+    },
+    "RubyR": {
+      "source": 198,
+      "triangles": 198,
+      "vertices": 135,
+      "islands": 19,
+      "boundary": 0,
+      "euler": 36
+    },
+    "RubyRThread": {
+      "source": 96,
+      "triangles": 96,
+      "vertices": 58,
+      "islands": 5,
+      "boundary": 0,
+      "euler": 10
+    },
+    "Kanzashi": {
+      "source": 360,
+      "triangles": 360,
+      "vertices": 222,
+      "islands": 22,
+      "boundary": 0,
+      "euler": 42
+    },
+    "Outer": {
+      "source": 482,
+      "triangles": 482,
+      "vertices": 296,
+      "islands": 1,
+      "boundary": 108,
+      "euler": 1
+    },
+    "Brocade": {
+      "source": 270,
+      "triangles": 270,
+      "vertices": 184,
+      "islands": 1,
+      "boundary": 96,
+      "euler": 1
+    },
+    "Silk": {
+      "source": 204,
+      "triangles": 204,
+      "vertices": 180,
+      "islands": 4,
+      "boundary": 148,
+      "euler": 4
+    },
+    "Lapels": {
+      "source": 226,
+      "triangles": 226,
+      "vertices": 236,
+      "islands": 5,
+      "boundary": 236,
+      "euler": 5
+    },
+    "Turned": {
+      "source": 90,
+      "triangles": 90,
+      "vertices": 92,
+      "islands": 1,
+      "boundary": 92,
+      "euler": 1
+    },
+    "Lining": {
+      "source": 790,
+      "triangles": 790,
+      "vertices": 492,
+      "islands": 3,
+      "boundary": 188,
+      "euler": 3
+    },
+    "Necklace": {
+      "source": 312,
+      "triangles": 312,
+      "vertices": 208,
+      "islands": 30,
+      "boundary": 0,
+      "euler": 52
+    },
+    "Agate": {
+      "source": 356,
+      "triangles": 356,
+      "vertices": 200,
+      "islands": 11,
+      "boundary": 0,
+      "euler": 22
+    },
+    "Musubi": {
+      "source": 78,
+      "triangles": 78,
+      "vertices": 64,
+      "islands": 4,
+      "boundary": 42,
+      "euler": 4
+    },
+    "Foot": {
+      "source": 94,
+      "triangles": 94,
+      "vertices": 49,
+      "islands": 1,
+      "boundary": 0,
+      "euler": 2
+    },
+    "Sidelocks": {
+      "source": 532,
+      "triangles": 532,
+      "vertices": 369,
+      "islands": 4,
+      "boundary": 198,
+      "euler": 4
+    },
+    "Train": {
+      "source": 320,
+      "triangles": 320,
+      "vertices": 232,
+      "islands": 4,
+      "boundary": 136,
+      "euler": 4
+    }
+  },
+  "files": {
+    "portrait": {
+      "bytes": 5709748,
+      "triangles": 20723,
+      "sha256": "c8274f25ce34c437539c3117f4a737394654f822f7d24cca0c5e385b4d600a9e"
+    },
+    "base": {
+      "bytes": 4548624,
+      "triangles": 11763,
+      "sha256": "a4f17ccad13eb3af8cf5c39eb507dc1cfdf5d1ae8b0a8cd914bbda0ff032ff78"
+    },
+    "hair": {
+      "bytes": 995692,
+      "triangles": 5576,
+      "sha256": "ff92cb7a4d4edcf4bc5e86d910fc61c1af7fd36862b4af2e66ac995eaa1da7ea"
+    },
+    "accessories": {
+      "bytes": 1635636,
+      "triangles": 3384,
+      "sha256": "eb194ad19e2b7d7cc3afc9eca79c7e8ba3eb450fdeec68bfbda7d11a548354e1"
+    }
+  }
+}
