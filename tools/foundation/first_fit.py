@@ -166,8 +166,14 @@ def generate(root, folder, quality, config, book, fan, groom=None):
     from core.reference import measure, settings
     from core.rig import bind
 
-    model = Model(settings(root, "character"), quality)
     obs = measure(root)
+    if "rigFit" in book:
+        from .rig_fit import fit
+
+        if quality != "high" or fan or groom:
+            raise ValueError("Rig fitting currently supports high heads only")
+        return fit(root, folder, config, book, obs)
+    model = Model(settings(root, "character"), quality)
     profile, sockets, head = portrait(model, obs, root)
     if "ear" in obs["side"]:
         ear = settings(root, "ear")
@@ -314,6 +320,17 @@ def main():
         if plan["errors"]:
             raise ValueError(plan["errors"])
         book = load_book(root)
+        if "rigFit" in book:
+            from .rig_fit import BASE
+
+            if args.fringe or args.groom or args.quality != "high":
+                raise ValueError("rigFit requires a high head. Build the hair separately.")
+            record["rigFit"] = book["rigFit"]
+            record["rigInputs"] = {p.name: digest(p) for p in (BASE, BASE.with_suffix(".json"))}
+        for key in ("neck", "throat"):
+            section = book["features"].get(key)
+            if isinstance(section, dict):
+                record.setdefault("inferredSections", {})[key] = section
         record["cameras"], held = cameras(book)
         from tools.foundation import preflight
 

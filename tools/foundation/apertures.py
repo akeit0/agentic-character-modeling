@@ -26,9 +26,13 @@ def paint_lids(model, root, loops, obs, style):
     # Keep local pigment separate from the shadow due to the folded lid.
     # The latter shortens on a blink and disappears on full extension.
     marks = []
+    arc = None
     if crease_path and "crease" in eye:
         points = (np.asarray(crease_path) - front["origin"]) / front["scale"]
-        marks = crease(skin, fields, points, eye["crease"])
+        if eye["crease"].get("curve") == "quadratic":
+            arc = np.polynomial.Polynomial.fit(*points.T, 2)
+        else:
+            marks = crease(skin, fields, points, eye["crease"])
     for group in ("upper", "lower", "temporal"):
         for pen in eye[group]:
             for knot in pen["path"]:
@@ -47,7 +51,7 @@ def paint_lids(model, root, loops, obs, style):
     longitudinal = np.where(ds <= db, ts, tb)
     distance = np.minimum(ds, db)
     cold = tincture(cfg, upper, obs["features"], front, skin)
-    size = max(1536, model.images["Paint"].shape[0])
+    size = max(1536, model.images["Paint"].shape[0] if "Paint" in model.images else 0)
     coords = np.c_[skin.p[:, [1, 0, 2]], fields, longitudinal, distance]
     base = np.array(cfg["skin"]["base"], float)
     half = np.ptp(upper[:, 0]) * 0.5
@@ -90,6 +94,19 @@ def paint_lids(model, root, loops, obs, style):
             * smooth(0.04, 0.23, hi)
             * smooth(0.97, 0.82, hi)
         )
+        if arc is not None:
+            # Sample in neutral XY, then store in skin UV. The stroke stays
+            # attached through a blink without inheriting the polygonal rim.
+            u = abs(x)
+            sigma = eye["crease"]["width"]
+            distance = (y - arc(u)) / np.hypot(1, arc.deriv()(u))
+            fade = smooth(0, 0.26, (u - arc.domain[0]) / np.ptp(arc.domain))
+            fade *= smooth(0, 0.26, (arc.domain[1] - u) / np.ptp(arc.domain))
+            lid = fade * (
+                gaussian(distance, sigma) * 0.86
+                + gaussian(distance, 2.6 * sigma) * 0.14
+            )
+            lid *= smooth(0, 80, z)
         root = gaussian(top - 1.6, 2.6) * smooth(0.05, 0.29, hi) * smooth(1.0, 0.84, hi)
         lip = gaussian(d, 0.64) * (0.23 + 0.77 * smooth(0.13, 0.84, abs(2 * t - 1)))
         return np.c_[lid, root, lip] * 255

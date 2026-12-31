@@ -190,6 +190,12 @@ def skin_patch(rest, moved, triangles):
     )
 
 
+def cheek_stations(span, radius):
+    if not np.isfinite(radius) or radius <= 0:
+        raise ValueError("Expected positive lip radius")
+    return np.arange(max(72, int(np.ceil(16 * (span / radius + 0.55)))) + 1) / 16
+
+
 def facial_sections(skin, p, seam, profile, radius):
     """Where does the far lip land, and what happens to the skin beside it?
 
@@ -224,7 +230,10 @@ def facial_sections(skin, p, seam, profile, radius):
     top = np.linspace(start, marks["nose"][1], 5)
     rows = my + radius * np.linspace(-0.65, 1.3, 13)
     y = np.r_[top, rows]
-    scales = np.linspace(0, 4.5, 73)
+    # Small mouths can put both pupils outside the original 4.5-radius
+    # window. Extend its domain at the same spacing (16 samples/radius).
+    span = max(abs(marks[k][0] - mx) for k in ("pupilL", "pupilR"))
+    scales = cheek_stations(span, radius)
     x = mx + np.array([-1, 1])[:, None, None] * radius * scales
     a, b = [Surface([obj]).hit(x, y[None, :, None]) for obj in (skin, posed)]
     valid = (

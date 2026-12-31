@@ -384,6 +384,22 @@ def lip_profile(line, eye, front, back, chin):
 
 def neck_trace(rgb, view, anchors):
     """Refine two edge witnesses across adjacent scan lines."""
+    if isinstance(anchors, dict):
+        pair = np.asarray(anchors.get("inferred"), dtype=float)
+        if (
+            pair.shape != (2, 2)
+            or not np.isfinite(pair).all()
+            or pair[0, 1] != pair[1, 1]
+            or pair[0, 0] >= pair[1, 0]
+            or view["yaw"] not in (0, 90)
+            or not anchors.get("reason")
+        ):
+            raise ValueError("Document two ordered, level endpoints for the hidden neck")
+        (a, height), (b, _) = (pair - view["origin"]) / view["scale"]
+        if view["yaw"] == 90:
+            a, b = -b, -a
+        return [[float(height), float(a), float(b)]]
+
     pair = np.asarray(sorted(anchors))
     if pair.shape != (2, 2) or pair[0, 1] != pair[1, 1] or view["yaw"] not in (0, 90):
         raise ValueError("Supply level endpoints in a front or side view")

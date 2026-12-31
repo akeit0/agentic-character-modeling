@@ -170,3 +170,90 @@ export function ink(renderer, group, brush, config = {}) {
     },
   };
 }
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+// The standard material contains only pigment that survives a blink.
+// The three coverage fields share the skin UV and travel with the lids
+// and lips. Drive them from the rig's resulting weights, including moods.
+export async function mobilePigment(asset, rig, pigment) {
+  if (rig.profile.inkPalette) {
+    const ink = rig.profile.inkPalette.map((v) => Math.pow(v / 255, 2.2));
+    for (const part of rig.parts.filter((p) => ['Ears', 'Skin'].includes(p.name))) {
+      const render = part.onBeforeRender;
+      part.onBeforeRender = function (...args) {
+        render.apply(this, args);
+        args[4].uniforms?.colour?.value.fromArray(ink);
+      };
+      const mat = part.material;
+      mat.fragmentShader = mat.fragmentShader
+        .replace('vec3(1.035,1.11,1.08)', 'vec3(1.)')
+        .replace('vec3(.88,.74,.74)', 'vec3(.98,.88,.98)')
+        .replace('vec3(.79,.51,.48)', 'vec3(.89,.69,.92)');
+    }
+  }
+  const { parser, userData } = asset;
+  const shape = userData.portrait.lipOpening;
+  if (!shape) return () => {};
+  const slot = parser.json.textures.findIndex(
+    (t) => parser.json.images[t.source].name === 'MobilePigment',
+  );
+  let map;
+  if (pigment) {
+    map = await new T.TextureLoader().loadAsync('data:image/png;base64,' + pigment);
+    map.flipY = false;
+  } else {
+    if (slot < 0) throw Error('Missing expression pigment');
+    map = await parser.getDependency('texture', slot);
+  }
+  const skin = rig.parts.find((p) => p.name === 'Skin').material;
+  const line = skin.fragmentShader.match(/float shade=[^;\n]*skinShade\(rest,L\)[^;\n]*;/)?.[0];
+  if (!line) throw Error('Unexpected skin shader');
+  // Filter the cast in head space. A single threshold on the depth map
+  // produces stair steps when the receiver moves with the eyelid.
+  const cast = 'float loss=shadow*.52+hairShade(b)*.59*withHair;';
+  if (!skin.fragmentShader.includes(cast)) throw Error('Unexpected shadow shader');
+  skin.fragmentShader = skin.fragmentShader.replace(
+    cast,
+    `
+    float cover=0.;
+    for(int j=-1;j<=1;++j) for(int i=-1;i<=1;++i) {
+      vec2 shift=vec2(float(i),float(j));
+      float weight=(i==0?2.:1.)*(j==0?2.:1.);
+      cover+=weight*hairShade(b+vec3(shift*.021,0.));
+    }
+    float loss=shadow*.52+cover*(.39/16.)*withHair;`,
+  );
+  const palette = userData.portrait.mobileColors;
+  const tint = (rgb, fallback) =>
+    rgb ? 'vec3(' + rgb.map((x) => Math.pow(x / 255, 2.2).toFixed(6)).join(',') + ')' : fallback;
+  const creaseColor = tint(palette?.crease, 'vec3(.14,.033,.021)');
+  const lipColor = tint(palette?.lip, 'vec3(.10,.016,.012)');
+  const pressure = new Float32Array(3);
+  skin.uniforms.mobileMap = { value: map };
+  skin.uniforms.pressure = { value: pressure };
+  skin.fragmentShader =
+    'uniform sampler2D mobileMap; uniform vec3 pressure;\n' +
+    skin.fragmentShader.replace(
+      line,
+      `
+      vec3 masks=texture2D(mobileMap,flow).rgb;
+      float raised=rest.x>0.?pressure.x:pressure.y;
+      float lineWeight=masks.r*.76*raised + masks.g*.11*sqrt(raised);
+      base=mix(base,${creaseColor},clamp(lineWeight,0.,1.));
+      base=mix(base,${lipColor},masks.b*.78*pressure.z);
+      paint=base;
+      /* spring-cheeks */ ${line}`,
+    );
+  return (weights) => {
+    for (const [i, side] of ['L', 'R'].entries()) {
+      const open = clamp(1 - weights['Blink' + side], 0, 1);
+      pressure[i] = open * open * (1 - 0.42 * weights['LookDown' + side]);
+    }
+    let [width, height] = shape.rest;
+    for (const [name, [dx, dy]] of Object.entries(shape.deltas)) {
+      width += dx * (weights[name] || 0);
+      height += dy * (weights[name] || 0);
+    }
+    pressure[2] = Math.exp(-Math.pow(Math.max(0, height) / (0.19 * width), 2));
+  };
+}

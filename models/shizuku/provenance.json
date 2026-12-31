@@ -1,0 +1,13 @@
+{
+  "id": "shizuku",
+  "sources": [
+    {
+      "file": "reference/sheet.png",
+      "sha256": "5136e6dcb3e664d56e5565fc9a65278ea0f3548b93c5f1252844e76b84acea32",
+      "use": "頭部の8方向",
+      "kind": "user-provided"
+    }
+  ],
+  "license": "CC0-1.0",
+  "notes": "The project owner supplied the eight-view drawing and approved CC0 distribution of the drawing, measurements and model. The sticker concept is a generated edit of the unadorned face. See design/README.md."
+}
